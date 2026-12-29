@@ -2,9 +2,7 @@
 \usepackage[width=160mm,top=25mm,bottom=28mm,footskip=13mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage{enumitem}
-\usepackage{xcolor}
-\definecolor{inklink}{RGB}{23,45,63}
-\usepackage[unicode,bookmarksnumbered,colorlinks=true,allcolors=inklink]{hyperref}
+\usepackage[unicode,bookmarksnumbered,hidelinks]{hyperref}
 \hypersetup{pdftitle={Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing--Th\'erien Hierarchies},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Regular languages and finite monoids}}
 \newtheorem*{mainthm}{Main theorem}
 \newtheorem{theorem}{Theorem}[section]
@@ -127,6 +125,13 @@ levels \(n+\tfrac12\), extensions to arbitrary starting varieties and
 explicit complexity estimates, in particular elementary bounds, remain
 outside the result. The witness bound in Section~\ref{sec:10.4} is
 computable by a terminating search.
+
+On December 29, 2026, Hao Wu and Liangran Zhao~\cite{WZ} posted a manuscript
+and a Lean~4 formalization establishing uniform decidability of dot-depth
+membership at all integer levels over finite nonempty alphabets.
+Independently, we prove that covering, separation and membership are
+uniformly decidable at every integer level of both the Cohen--Brzozowski
+dot-depth and Straubing--Th\'erien hierarchies.
 
 \subsection*{Why a tree of comparisons is needed}
 Fix a finite recognizing morphism \(\mu\) and call its values labels.
@@ -2814,7 +2819,7 @@ These are sizes of particular certificates. No minimality is claimed.
 \clearpage
 \section*{Acknowledgments}
 \pdfbookmark[1]{Acknowledgments}{ack}
-Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \pdfbookmark[1]{References}{refs}
@@ -2846,7 +2851,7 @@ Research note, December 2026.
 \bibitem{PW}
 Q.~Peng and P.~Wu.
 Uniform Decidability of Level-Three Covering and Dot-Depth Four Membership.
-\href{https://doi.org/10.5281/zenodo.25750475}{Zenodo}, December 29, 2026. \doi{10.5281/zenodo.25750476}.
+Zenodo, December 29, 2026. \doi{10.5281/zenodo.25750476}.
 
 \bibitem{Pin}
 J.-\'E.~Pin.
@@ -2896,6 +2901,11 @@ D.~Th\'erien.
 Classification of finite monoids: The language approach.
 \emph{Theoretical Computer Science} \textbf{14}(2) (1981),
 195--208. \doi{10.1016/0304-3975(81)90057-8}.
+
+\bibitem{WZ}
+Hao Wu and Liangran Zhao.
+\href{https://github.com/Musan-HaoWu/dot-depth-hierarchy}{Every Level of the Dot-Depth Hierarchy Is Decidable}.
+Manuscript and formalization, December 29, 2026.
 
 \end{thebibliography}
 \end{document}

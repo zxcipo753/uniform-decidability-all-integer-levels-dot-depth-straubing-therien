@@ -1,6 +1,6 @@
 # Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing–Thérien Hierarchies
 
-Qian Peng and Peiwei Wu · December 29, 2026
+Qian Peng and Peiwei Wu · December 29, 2026 · v1.0.3
 
 [Paper](main.pdf) · [LaTeX source](main.tex) · [Verifier](verify.py) · [Citation](CITATION.cff)
 
