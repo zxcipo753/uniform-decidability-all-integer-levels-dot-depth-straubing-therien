@@ -23,7 +23,7 @@
 \widowpenalty=10000
 \displaywidowpenalty=10000
 \title{Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing--Th\'erien Hierarchies}
-\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
 \date{December 29, 2026}
 
 \makeatletter
@@ -100,9 +100,9 @@ The membership conclusion alone supplies no such premise.
 Our earlier paper~\cite{PW} proves level-three covering and obtains
 level-four membership by this implication. Its proof uses repeated chains,
 graded insertions and cyclic references, with a cap \(H=|M\times D_2|\)
-in the notation of that paper. Victor Li and ChatGPT~\cite{Li} study
-separation at strict half levels and simultaneous realization of a given
-finite tree of positive comparisons. Their note on the Boolean step
+in the notation of that paper. Wentao Li and ChatGPT~\cite{Li} decide
+separation and covering at strict half levels and simultaneous realization
+of a given finite tree of positive comparisons. Their note on the Boolean step
 \cite{LiNote} leaves a simultaneous test involving two incomparable
 idempotents. We use their two-precision construction
 \cite[Proposition 4.1]{Li} and their repeated lifting of a cut
@@ -126,12 +126,12 @@ explicit complexity estimates, in particular elementary bounds, remain
 outside the result. The witness bound in Section~\ref{sec:10.4} is
 computable by a terminating search.
 
-On December 29, 2026, Hao Wu and Liangran Zhao~\cite{WZ} posted a manuscript
-and a Lean~4 formalization establishing uniform decidability of dot-depth
-membership at all integer levels over finite nonempty alphabets.
-Independently, we prove that covering, separation and membership are
-uniformly decidable at every integer level of both the Cohen--Brzozowski
-dot-depth and Straubing--Th\'erien hierarchies.
+Wu and Zhao~\cite{WZ} decide simultaneous agreement for tuples of automaton
+states at every integer level of dot-depth over finite nonempty alphabets.
+They derive covering, separation and membership. Their public Lean~4 theorem
+concerns membership. Our algorithm takes the hierarchy as an input and decides
+all three problems uniformly for both dot-depth and Straubing--Th\'erien
+at every integer level, including the case of the empty alphabet.
 
 \subsection*{Why a tree of comparisons is needed}
 Fix a finite recognizing morphism \(\mu\) and call its values labels.
@@ -710,7 +710,7 @@ pointlikeness. \qed
 
 \section{A finite enlargement lemma}\label{sec:4}
 
-The two-precision method of Victor Li and ChatGPT~\cite[Proposition 4.1]{Li} uses
+The two-precision method of Wentao Li and ChatGPT~\cite[Proposition 4.1]{Li} uses
 \(H=|B\times D|\). In our fixed-level application~\cite{PW} this gives \(H=|M\times D_2|\).
 Here we prove an ordered-monoid form in which the number of stages depends only on the last
 coordinate. The other coordinates may still affect the precision of approximation and the
@@ -2579,10 +2579,10 @@ applies to \emph{all} \(v\in F_m\), hence in particular to all \(v\ge_j p_m\), a
 not depend on the grades supplied to the new root.
 
 At width \(m+1\), use the full chain \eqref{eq:C3} as template with singleton markings
-\(a(x_{m,\ell})\), including \(\ell=0\). It is satisfied above \(p_m\). Starting at
-\(a(p_m)\) for the new root and attaching the full lower profiles at their caps gives a true
-supporting row by \eqref{eq:10}. The old root retains grade zero at \(i\). This proves the
-sharp claim.
+\(a(x_{m,\ell})\), including \(\ell=0\). It is satisfied above \(p_m\). At the new root,
+attach \(\Pi_i(p_m)\) to \(\mu(p_m)\) at grade \(G_i\), then attach the lower profiles at
+their caps. Equation~\eqref{eq:10} gives a true supporting row. The retained old root
+still has grade zero at \(i\). This proves the sharp claim.
 
 There is no contradiction with Lemma~\ref{res:9.1}. Its supporting row is existential and
 may use a class outside \(F_m\). The centers of Appendix~\ref{sec:B} preserve the finite
@@ -2817,9 +2817,25 @@ Running the same construction for \(n=8\) gives 33,078 image elements, 306 gramm
 These are sizes of particular certificates. No minimality is claimed.
 
 \clearpage
-\section*{Acknowledgments}
-\pdfbookmark[1]{Acknowledgments}{ack}
-Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+\section*{Formalization}
+\pdfbookmark[1]{Formalization}{formal}
+The Lean~4 companion proves the main theorem for complete deterministic
+finite automata. The theorems \texttt{cover\_correct},
+\texttt{separate\_correct} and \texttt{member\_correct} establish correctness
+of the three decision procedures for both bases and every integer level,
+including level zero. The searches are proved to terminate, with no
+running-time bound. The companion also proves all fourteen numbered
+results from Proposition~\ref{res:3.1} through Theorem~\ref{res:C.1}.
+In the latter, the obstruction holds for every choice of the new grades.
+
+The evaluations in \texttt{Examples.lean} use one-state automata over the
+empty alphabet. The Python verifier checks finite instances separately.
+The formal proofs do not cover the Python implementation, expository
+remarks or the unnumbered examples in Appendix~\ref{sec:D}.
+
+\section*{Author contributions and use of AI}
+\pdfbookmark[1]{Author contributions and use of AI}{contributions}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \pdfbookmark[1]{References}{refs}
@@ -2838,20 +2854,20 @@ A semigroup characterization of dot-depth one languages.
 321--330. \doi{10.1051/ita/1983170403211}.
 
 \bibitem{Li}
-Wentao (Victor) Li and ChatGPT.
+Wentao Li and ChatGPT (OpenAI).
 \href{https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/regular-languages/dot-depth/paper.tex}{Separation at every half level of concatenation hierarchies with finite or group bases}.
 Research manuscript, December 25, 2026.
 Archived December 29, 2026, in the \href{https://github.com/VictorLiwentao/math}{research repository}.
 
 \bibitem{LiNote}
-Wentao (Victor) Li and ChatGPT.
+Wentao Li and ChatGPT (OpenAI).
 \href{https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/regular-languages/dot-depth/dotdepth.md}{A reduction of the Boolean step to two incomparable idempotents}.
 Research note, December 2026.
 
 \bibitem{PW}
 Q.~Peng and P.~Wu.
 Uniform Decidability of Level-Three Covering and Dot-Depth Four Membership.
-Zenodo, December 29, 2026. \doi{10.5281/zenodo.25750476}.
+Zenodo, December 29, 2026. \doi{10.5281/zenodo.25759867}.
 
 \bibitem{Pin}
 J.-\'E.~Pin.
@@ -2904,8 +2920,9 @@ Classification of finite monoids: The language approach.
 
 \bibitem{WZ}
 Hao Wu and Liangran Zhao.
-\href{https://github.com/Musan-HaoWu/dot-depth-hierarchy}{Every Level of the Dot-Depth Hierarchy Is Decidable}.
-Manuscript and formalization, December 29, 2026.
+Every Level of the Dot-Depth Hierarchy Is Decidable.
+\href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/01266a86f00fb88eb4fa0327baec102c4b018d7c/paper/paper.tex}{Manuscript}
+and \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/01266a86f00fb88eb4fa0327baec102c4b018d7c/lean/Endpoint.lean}{Lean~4 membership theorem}, December 29, 2026.
 
 \end{thebibliography}
 \end{document}
