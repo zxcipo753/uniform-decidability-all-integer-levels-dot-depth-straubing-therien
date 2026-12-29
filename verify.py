@@ -3064,7 +3064,7 @@ class CarrierTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 separated(MU, basis, 1, 1, iter([999]))
         # Multi-rank separation with one-shot iterator (must survive rank 1 -> higher rank)
-        mu_one = morphism(ONE)
+        mu_one, _ = recognize([ONE])
         gen = negative(mu_one, "DD", 2, iter([1, 2]))
         res = None
         while True:
