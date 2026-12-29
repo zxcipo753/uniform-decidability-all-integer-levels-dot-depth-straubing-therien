@@ -1,0 +1,26 @@
+{
+  "title": "Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing–Thérien Hierarchies",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We give a single algorithm for covering at every integer level of the dot-depth and Straubing–Thérien hierarchies. The level, the choice of hierarchy, the alphabet and the automata for the languages are all inputs. Separation and membership follow at the same level. A failure of covering amounts to finding representatives of several monoid elements that agree on all tests of that level. We certify this agreement by finite systems of rules for trees of comparisons. A well-founded order on paths and grades justifies cyclic uses of the rules. For completeness, we bound the number of enlargement stages by a chain of principal ideals in one ordered monoid. A well-quasi-order on downsets of finite trees then gives a finite quotient that detects an entire prescribed profile, independently of tree size. This permits successive choices of the size bounds at all levels. Interleaving certificate enumeration with a search for distinguishing tests yields a terminating procedure.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/uniform-decidability-all-integer-levels-dot-depth-straubing-therien",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
