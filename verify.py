@@ -979,18 +979,33 @@ class Tests:
         return q
 
 
+def _freeze_labels(mu, labels):
+    """Materialize and validate a nonempty target set of in-range labels."""
+    if isinstance(labels, (str, bytes)):
+        raise TypeError("labels must be an iterable of integer monoid elements")
+    frozen = frozenset(labels)
+    if not frozen:
+        raise ValueError("labels must be nonempty")
+    size = len(mu.mul)
+    for m in frozen:
+        if isinstance(m, bool) or not isinstance(m, int) or m < 0 or m >= size:
+            raise ValueError("label out of range: {!r}".format(m))
+    return frozen
+
+
 def finite_steps(mu, basis, n, r, labels):
     """Yield work units, then return True iff this rank has no common cell."""
+    target = _freeze_labels(mu, labels)
     tests = Tests(basis, n, r)
     start = mu.unit, 0
     todo, seen = deque([start]), {start}
     contents = {}
     while todo:
         m, q = todo.popleft()
-        if m in labels:
+        if m in target:
             cell = contents.setdefault(q, set())
             cell.add(m)
-            if labels <= cell:
+            if target <= cell:
                 return False
         for a, u in enumerate(mu.letters):
             nxt = mu.mul[m][u], tests.read(q, a)
@@ -1003,7 +1018,8 @@ def finite_steps(mu, basis, n, r, labels):
 
 def separated(mu, basis, n, r, labels):
     """An obstruction at rank r. Failure to find one here is inconclusive."""
-    gen = finite_steps(mu, basis, n, r, labels)
+    target = _freeze_labels(mu, labels)
+    gen = finite_steps(mu, basis, n, r, target)
     while True:
         try:
             next(gen)
@@ -1015,10 +1031,11 @@ def negative(mu, basis, n, labels):
     # Lower levels are contained in the requested level. Search by the
     # sum of depth and marker bound so a small obstruction stays small.
     # Visit every positive bound at depth n eventually.
+    target = _freeze_labels(mu, labels)
     for size in count(2):
         for depth in range(1, min(size, n + 1)):
             r = size - depth
-            if (yield from finite_steps(mu, basis, depth, r, labels)):
+            if (yield from finite_steps(mu, basis, depth, r, target)):
                 return depth, r
             yield None
 
@@ -3024,6 +3041,40 @@ class CarrierTests(unittest.TestCase):
                         self.assertLessEqual(signature[d.mul(x, a)], signature[d.mul(x, b)])
                         self.assertLessEqual(signature[d.mul(a, x)], signature[d.mul(b, x)])
         self.assertTrue(nontrivial)
+
+
+    def test_negative_helpers_freeze_one_shot_iterators(self):
+        # Direct calls to separated(), finite_steps(), and negative() must
+        # materialize one-shot iterators and lists once before searching.
+        for basis in ("ST", "DD"):
+            self.assertFalse(separated(MU, basis, 1, 1, {1, 2}))
+            self.assertFalse(separated(MU, basis, 1, 1, iter([1, 2])))
+            self.assertFalse(separated(MU, basis, 1, 1, [1, 2]))
+            self.assertFalse(separated(MU, basis, 1, 1, (1, 2)))
+            self.assertFalse(check_answer(MU, basis, 1, iter([1, 2]),
+                                          Answer(False, rank=1, depth=1)))
+            # Advance negative() past the first inconclusive rank on a one-shot iterator
+            gen_set = negative(MU, basis, 1, {1, 2})
+            gen_iter = negative(MU, basis, 1, iter([1, 2]))
+            for _ in range(48):
+                self.assertIsNone(next(gen_set))
+                self.assertIsNone(next(gen_iter))
+            with self.assertRaises(ValueError):
+                separated(MU, basis, 1, 1, iter([]))
+            with self.assertRaises(ValueError):
+                separated(MU, basis, 1, 1, iter([999]))
+        # Multi-rank separation with one-shot iterator (must survive rank 1 -> higher rank)
+        mu_one = morphism(ONE)
+        gen = negative(mu_one, "DD", 2, iter([1, 2]))
+        res = None
+        while True:
+            try:
+                next(gen)
+            except StopIteration as stop:
+                res = stop.value
+                break
+        self.assertEqual(res, (1, 1))
+        self.assertTrue(separated(mu_one, "DD", 1, 1, iter([1, 2])))
 
 
 if __name__ == "__main__":

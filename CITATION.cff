@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preprint in preferred-citation."
 type: software
 title: "Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing–Thérien Hierarchies"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/uniform-decidability-all-integer-levels-dot-depth-straubing-therien"
 authors:
