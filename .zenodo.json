@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "A single algorithm decides finite-list covering, separation and membership at any input integer level of the dot-depth and Straubing–Thérien hierarchies. A finite ordered quotient tests inclusion of a prescribed profile at all widths. The stage bound depends only on that quotient. The construction extends to an input finite quotient-closed Boolean basis. At a fixed positive index one can compute a finite family of tests for all finite trees of comparisons with free choice of the root class. The archived Lean 4 proofs cover the main theorem for complete deterministic automata over the two classical bases and all fourteen numbered statements. The additional results for general finite bases and trees are proved in the text.",
+  "description": "A single algorithm decides finite-list covering, separation and membership for every input integer level of the dot-depth and Straubing–Thérien hierarchies. A finite ordered quotient tests containment of a prescribed profile at all widths and bounds the number of insertion stages. The construction extends to an input finite quotient-closed Boolean basis. For a fixed finite labeling morphism and a positive index bound, one finite model decides all finite rooted trees of outward comparisons and agreements up to this bound with free choice of root. The least common marker bound for the canonical tests is computable. The archived Lean 4 proofs cover the main theorem for complete deterministic automata over the two classical bases and all fourteen numbered statements. The finite-basis extension and the finite model theorem are proved in the text. This edition adds mixed indices, agreement edges, exact bounds for unary morphisms, an exact first-level padding threshold and the tree model implementation for the two classical bases.",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25756216",
@@ -35,5 +35,5 @@
       "type": "ContactPerson"
     }
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

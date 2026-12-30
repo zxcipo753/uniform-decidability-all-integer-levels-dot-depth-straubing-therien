@@ -10,7 +10,13 @@ The algorithm takes an integer level, a choice of hierarchy, and automata for a 
 
 At level zero, ST has one class and DD distinguishes the empty word from nonempty words. Section 1 also treats the alternative finite/cofinite convention for dot-depth. The code implements the two finite bases. At positive integer levels the two dot-depth conventions agree.
 
-Section 9.5 extends the mathematical construction to any input finite quotient-closed Boolean basis. Section 9.6 computes a single family of tests for all finite trees of comparisons at one positive index, allowing the root class to vary. For Straubing–Thérien this gives an automaton for the language of chains of all lengths.
+Section 9.5 extends the construction to any input finite quotient-closed Boolean basis. In Section 9.6, fix a finite labeling morphism and a positive upper index. One finite model then answers every finite rooted tree query with that labeling. Each edge asks for an outward comparison or an agreement at its own positive index, up to the bound. A single word must serve all edges at each vertex. The root label is specified and its class is free. For Straubing–Thérien this yields an automaton for chains of all lengths.
+
+### Changes in 1.2.0
+
+The single-index result of [1.1.0](https://doi.org/10.5281/zenodo.25776841) now covers mixed indices and agreement edges. The new algorithm computes the least common marker bound for the canonical families. For a unary labeling morphism with preperiod `s`, the bound is `s` over ST and `max(0, s-1)` over DD, independently of the period. Truncated length attains the worst case at each image size. Section 1.2 gives a sharp level-one padding threshold equal to the maximum marker count at that level. The same padding works at higher levels independently of their marker counts. The proof of the stage estimate now counts corrections directly. The JSON reader checks array fields even when they are empty.
+
+Two related papers explain the overlap. The [group-basis paper](https://doi.org/10.5281/zenodo.25776891) also reaches the finite-basis covering result by adjoining a finite quotient to the trivial group basis. The [infinite-word paper](https://doi.org/10.5281/zenodo.25778613) uses a common certificate for arbitrary normalized trees of positive comparisons over ST. Both use earlier work in this paper. The present proof is self-contained with respect to those papers.
 
 ## Lean 4 companion
 
@@ -22,7 +28,7 @@ The separate evaluations in `Examples.lean` use one-state automata over the empt
 
 ### Inspect the proofs
 
-Extract the package into a fresh directory beside the manuscript. The outer index binds the current files to the unchanged theorem statements. The directory `archive` retains the sources, kernel export, manifests, logs and original evidence checker from the published project. That checker uses the source hashes of the archived editions. See the extracted `README.md` for the corresponding historical input and `SCOPE.md` for the current statement locations.
+Extract the package into a fresh directory beside the manuscript. The outer index binds the current files to the unchanged theorem statements. The directory `archive` contains the unchanged Lean sources and kernel export, the two sets of recorded proof checks and instructions for rebuilding. The outer index also records a fresh Nanoda replay of the export. The extracted `README.md` describes the provenance of the records and the scope of `check.py`. See `SCOPE.md` for current statement locations.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
@@ -31,6 +37,7 @@ tar -xzf DotDepthStraubingTherien-lean4-e2e.tar.gz -C LEAN_BUNDLE
 shasum -a 256 -c LEAN_BUNDLE/manuscript.sha256
 ( cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS )
 ( cd LEAN_BUNDLE/archive && shasum -a 256 -c SHA256SUMS )
+python3 -I -B -W error LEAN_BUNDLE/check.py .
 ```
 
 ## Reproduce the Python checks and build the paper
@@ -43,6 +50,21 @@ SOURCE_DATE_EPOCH=1798516800 tectonic --only-cached -Z deterministic-mode main.t
 ```
 
 The tests exercise the proof rules, regrading, path queries, signature automata, searches and evidence checks. They follow a one-shot iterator across successive marker bounds, reject malformed labels before deduplication and compare the eight-state example in Appendix D with its stored certificate. When an automatic shortcut is rejected, the search continues. Passing an explicit `proposal` to `pointlike` at a positive level asks for a direct check and an invalid certificate raises `Invalid`.
+
+## Query a finite tree model
+
+For the two classical bases, pass the image returned by `recognize` to `tree_model`. The minimum is for this image, including its letter sets. A small example uses the empty alphabet.
+
+```python
+import verify as v
+
+mu, _ = v.recognize([v.DFA(((),), 0, frozenset())])
+r, model, certificate = v.tree_model(mu, "ST", 1)
+assert r == 0
+assert model.realizes([0, 0], [(0, 1, True)])
+```
+
+Supply the labels in vertex order, starting at the root. Each later vertex has one triple `(parent, index, agree)`. Parents have smaller vertex numbers, starting at zero. Use `True` for agreement and `False` for a comparison from the parent. Indices may decrease along a path. To recheck a model, pass `proposal=(r, certificate)` to `tree_model`. The checker verifies the rules and tests inclusion for all normalized positive trees. It ignores the path-query field. Exhaustive discovery can be costly even for small inputs.
 
 ## Check the level-five example
 
@@ -78,7 +100,7 @@ The command `python3 -B verify.py prove input.json` returns a verdict and eviden
 }
 ```
 
-Rows are states and columns are letters, both numbered from zero. Use a complete table with equally long rows. Add an `against` array of automata on the same alphabet for covering. An empty array asks whether the input language is empty.
+Rows are states and columns are letters, both numbered from zero. Use a complete table with equally long rows. Add an `against` array of automata on the same alphabet for covering. An empty array asks whether the input language is empty. Use JSON arrays for the table, its rows, final states and the avoidance list. An empty object or string is invalid in each of these fields.
 
 The functions `pointlike`, `coverable` and `member` implement the decision procedures. The proof of termination is in Sections 1–9. Section 10 derives a computable witness bound by exhaustive search. The finite tests cannot establish the compactness or uniformity arguments. The paper gives no elementary or primitive-recursive running-time estimate, and large inputs may exhaust time or memory.
 

@@ -5,6 +5,7 @@
 \usepackage[unicode,bookmarksnumbered,hidelinks]{hyperref}
 \hypersetup{pdftitle={Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing--Th\'erien Hierarchies},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Regular languages and finite monoids}}
 \newtheorem*{mainthm}{Main theorem}
+\newtheorem*{treethm}{Finite model theorem}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -34,20 +35,22 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-One algorithm decides finite-list covering at every integer level \(n\ge0\)
-of the dot-depth and Straubing--Th\'erien hierarchies, given \(n\), the
-hierarchy, the finite alphabet and the input automata. Separation and
-membership follow at the same level. Our earlier covering algorithm
-treated level three. Independently and contemporaneously, Wu and Zhao
-obtained dot-depth covering by simultaneous agreement of automaton
-states. We give a direct proof for both hierarchies. Its main step
-bounds the grade needed at a given word before fixing the sizes of
-the trees that describe its successors. We count strict drops of
-principal ideals in one finite monoid and use a well-quasi-order to
-test a prescribed profile at all widths at once. Changing the bottom
-tests gives integer-level covering over any finite quotient-closed
-Boolean basis supplied as input. The proof gives no elementary time
-bound.
+One algorithm decides finite-list covering for every input integer
+\(n\ge0\) in the dot-depth and Straubing--Th\'erien hierarchies.
+The alphabet and the automata are part of the input. Separation and
+membership follow at the same level. Our earlier algorithm treated
+covering at level three. Independently and contemporaneously, Wu and
+Zhao obtained dot-depth covering by deciding simultaneous agreement
+of automaton states. We give a direct proof over either basis and
+extend it to every finite quotient-closed Boolean basis given as input.
+The key is to bound, at a fixed word, the number of insertion stages
+before choosing any tree widths. A finite ordered quotient tests
+containment of an entire profile, and strict drops of principal ideals
+in this quotient bound the number of corrections. For a fixed finite
+labeling morphism and \(n\ge1\), we also compute one finite family of
+tests per index that decides all finite rooted trees of outward
+comparisons and agreements with indices up to \(n\) and a free root. We obtain
+no elementary time bound.
 \end{abstract}
 
 \section*{Introduction}
@@ -89,92 +92,130 @@ case and \(K\) itself suffices in the second whenever it belongs to \(B_n\).
 The empty avoidance list gives precisely the emptiness test for \(K\).
 Section~\ref{sec:1} also treats the finite/cofinite convention for dot-depth.
 
-\subsection*{The Boolean step}
+\subsection*{From one level to all levels}
 Cohen and Brzozowski introduced the dot-depth hierarchy in
 1971~\cite{CB}. The monoid formulation and its relation to dot-depth
 are developed in the work of Th\'erien~\cite{Therien} and
 Straubing~\cite{Straubing}. Knast~\cite{Knast} characterized dot-depth
 one. Pin~\cite[Problems 1 and 2]{Pin} surveys the questions of level
-decidability and separation. We use the modern formulation of covering
-for concatenation hierarchies as in Place and Zeitoun~\cite{PZ19,PZ2}.
+decidability and separation. We use covering in the sense
+of Place and Zeitoun~\cite{PZ19,PZ2}.
 
-The distinction between covering and membership matters for induction.
-A prevariety is a Boolean algebra of regular languages closed under left
-and right quotients by words. For a prevariety \(\mathcal D\) and
-\(\mathcal C=\BPol(\mathcal D)\), Place and Zeitoun proved that decidable
-\(\mathcal C\)-covering implies decidable \(\BPol(\mathcal C)\)-membership
+The obstacle to induction is the Boolean step. For a prevariety
+\(\mathcal D\), that is, a Boolean algebra of regular languages closed
+under left and right quotients by words, put \(\mathcal C=\BPol(\mathcal D)\).
+Place and Zeitoun proved the implication
+\[
+ \text{decidable }\mathcal C\text{-covering}
+ \quad\Longrightarrow\quad
+ \text{decidable }\BPol(\mathcal C)\text{-membership}
+\]
 \cite[Corollary 58 of the full paper]{PZ24}. Their level-two covering
-result~\cite[Corollaries 3.11 and 3.12]{PZ2} yields level-three membership for both hierarchies
-\cite[Corollary 60]{PZ24}. See also the December 2026 treatment
+algorithms~\cite[Corollaries 3.11 and 3.12]{PZ2} therefore give level-three
+membership for both hierarchies~\cite[Corollary 60]{PZ24}. See also
 \cite[Corollary 12.3, Theorem 12.6 and Corollary 12.7]{PZ26}.
-A second use of the implication would require \(\BPol(\mathcal C)\)-covering.
-The membership conclusion alone supplies no such premise.
+To iterate the implication one would need \(\BPol(\mathcal C)\)-covering.
+Our earlier paper~\cite{PW} gives this premise at level three, hence
+membership at level four. Here we decide covering itself at an arbitrary
+input level.
 
-Our earlier paper~\cite{PW} proves level-three covering and obtains
-level-four membership for both hierarchies by this implication. Here we
-pass from three to an arbitrary input level for covering itself. The earlier
-proof already uses repeated chains, graded insertions and cyclic references,
-with a cap \(H=|M\times D_2|\) in its notation.
+\par\smallskip\noindent\textbf{Where uniformity enters.}
+Failure of covering has witnesses with a common Boolean theory.
+To certify their agreement we ask for increasing chains of arbitrary
+length in the order given by preservation of positive tests. The proof
+uses finite lists of rules. A rule can refer back to its own conclusion
+through a smaller tree of comparisons. The grades on that tree count
+stages of insertion and ensure that these references are sound.
 
-Independently and contemporaneously, Wu and Zhao~\cite[Section~2]{WZ}
-decide simultaneous agreement for an arbitrary finite list of DFA states,
-uniformly in the integer dot-depth level over finite nonempty alphabets.
-Taking tuples of final states in a product automaton gives exactly the
-finite-list covering problem above for dot-depth. They also obtain
-separation and membership, and deduce half-level membership by
+The difficulty is to build one finite list that suffices. At a given
+level the permission to attach a branch is recorded by a finite tree
+called a template. Increasing its width also changes the monoids that
+store higher-level requirements. If the grade bound depends on the
+sizes of those monoids, choosing a width to accommodate the next
+insertion can invalidate an earlier choice. We separate the choices in
+two steps.
+\begin{enumerate}
+\item At one word, with higher grades bounded, form a finite ordered
+quotient \(Q\) recognizing containment of the word's full profile at
+\emph{all} widths. An insertion that is needed for approximation makes
+a strict drop of principal two-sided ideals in \(Q\) alone. This
+bounds the grade independently of the widths (Sections~\ref{sec:4}
+and~\ref{sec:7}).
+\item Transport whole branches to finitely many representatives,
+retaining the higher grades already fixed. This lets us choose each
+width and then its grade cap before considering any lower index
+(Sections~\ref{sec:8} and~\ref{sec:9}).
+\end{enumerate}
+Only the existence proof makes these choices. The algorithm interleaves
+a search for a finite list with a search for a finite family of tests
+ruling out agreement. Section~\ref{sec:10.4} derives a computable
+witness bound without an elementary or primitive-recursive estimate.
+
+\par\smallskip\noindent\textbf{Scope of the construction.}
+For a finite quotient-closed Boolean basis, level-one covering is due
+to Place and Zeitoun~\cite[Theorem~3.7]{PZ2}. Section~\ref{sec:finitebases}
+changes the bottom tests to cover all integer levels with the basis
+itself as input. Section~\ref{sec:alltrees} computes, before seeing any
+tree, finite tests that decide every finite rooted tree of outward
+comparisons and agreements at possibly different indices up to \(n\).
+The vertices have prescribed finite labels, with no prescribed root
+class. On paths this gives an automaton for the entire language of
+\(\Sigma_n(<)\)-chains of a morphism in the Straubing--Th\'erien case
+\cite[Section~5.1]{PZChains}. The archived Lean~4 proofs cover the main
+theorem for complete DFAs over the two classical bases and the fourteen
+numbered statements. The two extensions just described are proved here
+in the text.
+
+\subsection*{Related proofs}
+Independently and contemporaneously, Wu and Zhao~\cite[Theorem~2.2]{WZ}
+decide simultaneous agreement for an arbitrary finite list of DFA
+states, uniformly in the integer dot-depth level over finite nonempty
+alphabets. They explicitly derive finite-list covering by taking tuples
+of final states in a product automaton. They also obtain separation
+and membership, and deduce half-level membership by
 \cite[Theorem~50]{PZ19}. Their formalization includes a single program
 for membership on encoded inputs, with the level as an argument.
-The empty alphabet here is a degenerate case.
 
-At positive integer levels, covering for the two hierarchies is
-interreducible. The successor transfer of Place and Zeitoun
-\cite[Theorem~4.12 and Proposition~6.2]{PZSucc} reduces dot-depth to
-Straubing--Th\'erien. We give the reverse reduction by padding in
-Section~\ref{sec:1.2}. Thus the dot-depth result of~\cite{WZ} also
-suffices for covering in both classical hierarchies by reduction.
-The proofs also share several tools. Wu and Zhao use strict growth
-of the number of two-sided divisors, well-quasi-ordering of trees,
-compact ordered spaces and stabilization on finite families of shapes
-\cite[Sections~3 and~8--10]{WZ}. Here we use a finite ordered quotient
-that recognizes containment of an entire prescribed profile. Its ideal
-chains control the grade at one coordinate. Our proof treats
-the two bases directly, isolating the dependence on the basis in the
-bottom tests. Section~\ref{sec:finitebases} uses this to handle any
-given finite quotient-closed Boolean algebra. For such bases the
-level-one covering theorem is due to Place and Zeitoun
-\cite[Theorem~3.7]{PZ2}.
+At positive integer levels the two classical covering problems are
+interreducible. For separation see also~\cite[Theorem~65]{PZ19}.
+The successor transfer~\cite[Theorem~4.12 and Proposition~6.2]{PZSucc}
+reduces dot-depth covering to Straubing--Th\'erien covering. It applies
+to the nontrivial lattice \(\mathrm{B}\Sigma_n(<)\), closed under
+right quotients and inverse morphisms, with the joint input recognizer.
+Section~\ref{sec:1.2} gives the reverse reduction by padding. Thus
+the classical covering conclusions also follow from~\cite{WZ} by
+reduction, with the empty alphabet and level zero handled directly.
+Wu and Zhao also use strict growth in the number of two-sided divisors,
+well-quasi-ordering of trees, compact ordered spaces and stabilization
+on finite families of shapes~\cite[Sections~3 and~8--10]{WZ}.
+Our construction uses the ordered quotient for a prescribed profile
+and treats the basis through the atom and bottom insertion rules.
 
-For half levels, the manuscript in Li's repository~\cite{Li} decides
+For half levels the manuscript in Li's repository~\cite{Li} decides
 separation, covering and simultaneous realization of a given finite tree
 of positive comparisons over finite bases. The accompanying
 note~\cite{LiNote} isolates a remaining Boolean test involving two
-incomparable idempotents. We use the two-precision
+incomparable idempotents. We adapt the two-precision
 construction~\cite[Proposition 4.1]{Li} and repeated lifting of a
-cut~\cite[Proposition 6.1]{Li}. We give the arguments here, including
-the finite-height form of Simon's factorization forest theorem~\cite{Simon}.
-The preprint of Barloy et al.~\cite{BCPS} on quantifier alternation was
-withdrawn following a gap in its Lemma~19. No decision theorem from
-these preprints is needed.
+cut~\cite[Proposition 6.1]{Li}. The original stage bound is
+\(|B\times D|\) for fixed finite monoids, and our level-three
+proof~\cite{PW} used \(|M\times D_2|\) in its notation.
+We give the arguments here, including the finite-height form of
+Simon's factorization forest theorem~\cite{Simon}.
+The preprint of Barloy et al.~\cite{BCPS} was withdrawn following
+a gap in its Lemma~19. No decision theorem from these preprints is
+needed.
 
-In Proposition 4.1 of~\cite{Li} the stage bound is \(H=|B\times D|\)
-for fixed finite monoids. At arbitrary depth the first monoid encodes
-higher trees and varies with their permitted sizes. In
-Section~\ref{sec:4} we count strict decreases of principal two-sided
-ideals in \(D\) alone. In Section~\ref{sec:7} a well-quasi-order gives
-a finite ordered quotient \(Q\) testing the inclusion of one prescribed
-profile at all widths. The resulting bound \(\lambda(Q)\) on stages
-is independent of every width. This is the uniformity needed to pass
-from a fixed number of levels to an arbitrary input \(n\).
-
-Section~\ref{sec:alltrees} extracts one finite family of positive
-tests for all finite trees of comparisons at one index, with a free
-choice of root class. On paths for Straubing--Th\'erien this computes
-an automaton for the language of \(\Sigma_n(<)\)-chains of all lengths
-for \(n\ge1\), as defined in~\cite[Section~5.1]{PZChains}. The witness bound in
-Section~\ref{sec:10.4} is computable by a terminating search.
-It gives no elementary or primitive-recursive
-estimate. The Lean~4 companion proves the main theorem for complete DFAs
-and the fourteen numbered results for the scope stated below.
+Two companion papers use related constructions. With a neutral-element
+test for a group basis, one can adjoin the fibers of a supplied finite
+monoid morphism~\cite[Section~9.4]{PWgroup}. The trivial group case
+recovers the positive integer levels of Section~\ref{sec:finitebases}.
+Our work on infinite words~\cite[Sections~4 and~11.3]{PWinfinite}
+uses one list for arbitrary normalized trees of positive comparisons
+over the Straubing--Th\'erien basis, also with a two-slot variant.
+Here we give the one-list argument over any finite basis and use
+it to compute an exact finite model, including agreement edges.
+Neither companion is needed for the proofs below.
 
 \subsection*{Why a tree of comparisons is needed}
 Fix a finite recognizing morphism \(\mu\) and call its values labels.
@@ -200,17 +241,10 @@ demands on the two flanks have to hold at this same \(w\). A path
 multiset measures the cost of replacing one vertex by two. A second
 coordinate records large grades even on shorter branches.
 
-For completeness, Sections~\ref{sec:5} and~\ref{sec:6} encode joint
-requests by finite trees called templates. A width bounds the number of
-vertices in a template. An old branch might already use the full width.
-Adding its root and increasing the width by one would expose the same
-problem at the new width. Worse, the grade bounds below that index may
-already depend on the chosen width. Sections~\ref{sec:7}--\ref{sec:9}
-resolve this circularity. We first bound grades at one word independently
-of width. We then transport branches to finitely many representatives
-while preserving all grades at indices already set aside. This allows
-each width to be fixed before the lower parameters. The algorithm in
-Section~\ref{sec:10} enumerates certificates without needing those choices.
+Sections~\ref{sec:5} and~\ref{sec:6} construct the template monoids
+and prove their product law. In particular, all occurrences assigned
+to a template vertex can be split at one cut while preserving a common
+class on each side. This is what makes the two steps above applicable.
 
 Appendix~\ref{sec:A} gives another construction of the finite quotient.
 Appendix~\ref{sec:B} gives a direct width bound and
@@ -437,27 +471,68 @@ For the converse, let \(\tau_t\) be the morphism sending each original
 letter \(a\) to \(\#^t a\#^t\). For each language at dot-depth level
 \(n\), its inverse image under \(\tau_t\) belongs to level \(n\) of
 Straubing--Th\'erien for all sufficiently large \(t\).
-At level one consider a product with \(r\) markers and take \(t>2r\).
-On nonempty inputs, the markers other than \(\#\) must spell a scattered
-subword. Between consecutive such markers, and at both ends, only
-\(\#\)-markers remain to be placed. Each of these segments has at least
-\(t\) letters and has padding at both ends, possibly a single run of
-padding. A match requires every gap language in the segment to be
-nonempty and at least one to allow a nonempty word. These conditions
-suffice. Leave one such gap to absorb the middle, fitting the markers
-and the other gaps from the two ends, with at most one pad per other
-gap. The same argument covers a product with only \(\#\)-markers.
-Thus a scattered-subword test or the empty language suffices on
-nonempty inputs. The empty word can be tested separately in \(B_1\).
+
+\par\smallskip\noindent\textbf{Sharp padding at level one.}
+For products with at most \(r\) markers, \(t\ge r\) suffices.
+Work on nonempty inputs, as \(B_1\) over the trivial basis tests
+emptiness. Discard products with an empty gap language. If all markers
+are \(\#\), a match depends only on input length and persists as the
+length increases. Within the gap containing an original letter \(a\),
+replace that occurrence by \(a\#^{2t}b\). This encodes insertion of
+one letter \(b\) after \(a\) without disturbing any marker or gap
+condition. The test thus gives a length threshold or the empty language.
+
+Otherwise the original letters among the markers must occur as a
+scattered subword. Consider one segment between these letters or at
+either end. It has \(q\le r-1\) pad markers. Call a gap active if it
+allows a nonempty word. Some gap must be active since the segment
+has length at least \(t>q\). We claim that this suffices whenever
+the segment has length at least \(2t\), with padding of length \(t\)
+at both ends.
+
+Number the gaps by the number of pad markers preceding them.
+Let \(0\le i_1<\cdots<i_h\le q\) be the active positions.
+To leave the \(d\)-th active gap free to absorb the middle, place one pad in every other active gap
+and leave all inactive gaps empty. The lengths needed at the ends are
+\[
+              L_d=i_d+d-1,\qquad R_d=q-i_d+h-d .
+\]
+Some \(d\) has both lengths at most \(q+1\le t\). In fact
+\(L_1,R_h\le q\), and for adjacent choices
+\(R_d+L_{d+1}=q+i_{d+1}-i_d+h\le2q+2\), since the other
+\(h-2\) positions lie outside that interval. Take the first \(d\)
+with \(R_d\le q+1\). If \(d>1\), the preceding inequality and
+\(R_{d-1}>q+1\) give \(L_d<q+1\). As \(L_d+R_d\le2q\),
+the middle is nonempty.
+
+All interior segments satisfy the length condition. An end segment
+does too if it contains an unmarked original letter. Otherwise it is
+just \(\#^t\), which we test directly. Once every segment has
+an active gap, a failed end test simply requires an extra original
+letter on that side of the scattered subword. These are finite unions of scattered-subword tests.
+
+For sharpness, if \(0\le t<r\), the product
+\(\#^t a(A\cup\{\#\})^*\) with empty gaps before and between
+its \(t+1\) markers pulls back to the words beginning with \(a\).
+Over \(\{a,b\}\) this language is outside the first Boolean level of
+Straubing--Th\'erien. For every \(k\ge1\), the words \((ab)^k\)
+and \((ba)^k\) have all the same scattered subwords of length at
+most \(k\).
+
+\par\smallskip\noindent\textbf{Higher levels.}
+In fact every \(t\ge r\) works at every depth if each level-one
+product in the expression has at most \(r\) markers. Higher products
+may have any number. This restriction survives two-sided word
+quotients by the letter-quotient argument of Section~\ref{sec:1.1},
+which only removes markers or takes quotients of gaps.
 
 For the induction step group the markers according to the letter blocks
 \(\tau_t(a)\) in which they lie. Enumerate the marked input letters and
 the positions of the markers within their blocks. Gaps inside a block
 are checked directly. Every other gap imposes a condition
 \(x\tau_t(w)y\in U\) on an intervening input word \(w\), with fixed end
-pieces \(x,y\) and a lower-level language \(U\). Only finitely many
-two-sided quotients of each \(U\) exist, even as \(t\) varies. Apply
-induction to all of them before choosing \(t\). This gives a finite
+pieces \(x,y\) and a lower-level language \(U\). Apply induction to
+the corresponding two-sided quotient at the same \(t\). This gives a finite
 union of marked products at the required level, also for zero markers.
 Inverse images commute with Boolean operations. Finally choose one
 \(t\) for the entire finite dot-depth cover and pull it back along
@@ -593,6 +668,11 @@ supported by \(\mathcal T\).
 
 The edge \(b\to w\) is directed from the middle word to the word that will be powered. In
 particular, the branches of index \(i-1\) still hang from \(w\).
+
+For example, for insertion at \(i=3\) the old \(2\)-branches
+must stay on \(w\). Its \(1\)-branches move to \(b\), and at \(w\)
+only the grades of indices at least \(3\) remain. Thus the check
+couples one retained \(2\)-branch to all the other demands at \(b\).
 
 The strict cutoff for moving branches is essential. In ST, \(a\le_1 ab\). A child realized
 by \(a\) can hang from \(a\), but cannot be used above \(ab\), since the letter test for
@@ -800,7 +880,7 @@ The two-precision method of~\cite[Proposition 4.1]{Li} uses
 Here we prove an ordered-monoid form in which the number of stages depends only on the last
 coordinate. The other coordinates may still affect the precision of approximation and the
 height of a factorization forest. Separating these dependencies is what will give the
-width-independent bound \(\lambda(Q)\) in Section~\ref{sec:7.3}.
+width-independent bound of Section~\ref{sec:7.3}.
 
 Let \(B\) be a finite monoid and \(D\) a finite ordered monoid with multiplication
 compatible with the order. Let \(P:W\to D\) be multiplicative. Assume that \(d\le P(u)\) is
@@ -867,27 +947,51 @@ terms.
 
 \subsection{Induction on a two-sided ideal}\label{sec:4.2}
 
-For a two-sided ideal \(I\) of \(D\) we prove the following uniform assertion.
+We prove a slightly stronger bound by counting only possible
+corrections. For an ideal \(I\) let \(I^-\) be the union of \(DgD\) over idempotents
+\(e,g\) with \(e\in I\), \(e<g\) in the compatible order and \(g=ege\).
+The correction goes strictly down in Green's \(\mathcal J\)-order,
+so \(DgD\subsetneq DeD\). Indeed if \(e\in DgD\), then \(g\) is a
+unit of the finite local monoid \(eDe\).
+To see this, sandwich the factorization of \(e\) by \(e\), and use that a product equal to
+the identity in a finite monoid has only unit factors. Indeed, a right inverse to an element
+makes its left multiplication surjective and hence injective, giving a left inverse too.
+Apply this to successive factors after cancellation. A unit weakly above the identity in a
+compatible order equals the identity by taking successive powers. This contradicts \(e<g\).
 
-Given \(t,N\) there exists \(d\ge N\) such that for each \(L\ge d\) there is a common output
-threshold for every nonempty finite product of blocks certified at \((t,d,L)\) with second
-colors in \(I\). The resulting certificate has stage \(t+\lambda(I)\), precision \(N\), and
-the product first color.
+Let \(\delta(I)\) count the iterations of \(I\mapsto I^-\) with nonempty
+output before the first empty output. Write \(\lambda_e(D)\) for the
+maximum number of ideals in a chain of distinct principal two-sided
+ideals generated by idempotents. Then
+\[
+  0\le\delta(D)\le\lambda_e(D)-1\le\lambda(D)-1 .
+\]
+Indeed, a sequence of \(k\) nonempty outputs gives \(k\) pairs
+\((e_s,g_s)\) with \(e_{s+1}\in Dg_sD\), by tracing the last pair
+backwards. Use the ideals of \(e_1,\ldots,e_k,g_k\).
+In particular \(I^-\subsetneq I\) for nonempty \(I\), since a
+nonempty fixed point would allow arbitrarily long chains.
 
-The empty ideal is vacuous. Remove all maximal Green \(\mathcal J\)-classes of \(I\),
-leaving the ideal \(I'\). Here the \(\mathcal J\)-order is inclusion of principal two-sided
-ideals. Every nonempty chain in \(I'\) can be extended upwards in \(I\), so
-\(1+\lambda(I')\le\lambda(I)\) when \(I\ne\varnothing\). By induction on \(I'\) at stage
-\(t+1\) with precision \(N\), obtain an input precision \(N_1\). Choose \(d\) by item 3 at
-\(t,N_1\). Thus the choices have order
+\par\smallskip\noindent\textbf{Induction statement.}
+Given \(I,t,N\) there exists \(d\ge N\) such that for each \(L\ge d\)
+there is a common output threshold for every nonempty finite product
+of blocks certified at \((t,d,L)\) with second colors in \(I\).
+The product has a certificate at stage \(t+\delta(I)\), precision
+\(N\), with the product first color.
+
+The empty ideal is vacuous. If \(I^-\ne\varnothing\), apply induction
+to \(I^-\) at stage \(t+1\) with precision \(N\), obtaining an input
+precision \(N_1\). Here \(\delta(I)=1+\delta(I^-)\).
+If \(I^-=\varnothing\), set \(N_1=N\). Choose \(d\) by item 3 of
+Section~\ref{sec:4.1} at \(t,N_1\). The choices thus have order
 \[
  (I,t,N)\ \longmapsto\ N_1\ \longmapsto\ d\ge N_1
  \quad\text{and then, for each } L\ge d,\quad L^*\ge L,
 \]
-where \(L^*\) denotes the final output threshold. In particular the smaller ideal will
-accept groups certified at precision \(N_1\), even after the idempotent correction has lost
-precision.
+where \(L^*\) denotes the final output threshold. This lets a correction
+lose precision from \(d\) to \(N_1\) without impairing the induction.
 
+\par\smallskip\noindent\textbf{Where a correction is needed.}
 Apply Simon's factorization forest theorem~\cite{Simon} to the input sequence over the
 finite monoid
 \[
@@ -914,15 +1018,14 @@ at precision \(d\). Obtain \(p\) and replace the run by a block with pair \((b,G
 \(P(m')\le P(p)\) and hence \(P(x'm'y')\le G\). Since \(E\le P(p)\) and \(E^3=E\), one has
 \(E\le G\). The escaping value gives strict inequality.
 
-In \emph{\(D\) itself} we have \(G=EGE\) and \(G\) is strictly below \(E\) in the \(\mathcal
-J\)-order. Indeed if \(E\in DGD\), then \(G\) is a unit of the finite local monoid \(EDE\).
-To see this, sandwich the factorization of \(E\) by \(E\), and use that a product equal to
-the identity in a finite monoid has only unit factors. Indeed, a right inverse to an element
-makes its left multiplication surjective and hence injective, giving a left inverse too.
-Apply this to successive factors after cancellation. A unit weakly above the identity in a
-compatible order equals the identity by taking successive powers. This contradicts \(E<G\).
-Thus \(G\in I'\). Runs of length one or two are handled by ordinary multiplication.
+This is exactly a correction counted above. We have \(G=EGE\)
+and \(G\) is idempotent. Indeed \(G=GE\le G^2\) since \(E\le G\),
+and \(G^2\le EP(p)^3E=G\) since \(E\le P(p)\) and \(P(p)^2=P(p)\).
+Thus \(G\in I^-\). When \(I^-\) is empty an escape is impossible
+and no stage is spent. Runs of length one or two use ordinary
+multiplication.
 
+\par\smallskip\noindent\textbf{Grouping the corrected blocks.}
 For nodes having children already partitioned into blocks, retain those partitions and
 process each maximal run of entirely unchanged children as a single block by the preceding
 construction. At a binary node with a partitioned child there is at most one entirely
@@ -933,50 +1036,28 @@ end strings from adjacent partitioned children can meet with at most one interve
 These bounds also hold for binary nodes. Thresholds can be increased uniformly once per
 height by item 1, since the unbounded run used only a split of arity three.
 
-If the root is entirely unchanged we are done. Otherwise absorb the remaining unchanged
-strings into neighboring replacements, using at most \(4a+1\) blocks per group. Each product
-has second color in \(I'\), precision \(N_1\) and stage \(t+1\), with one further
-bounded-arity threshold increase. Apply induction on \(I'\) to these groups. This proves the
-assertion.
+If the root is entirely unchanged we are done. Otherwise split
+each interior string between its two neighboring replacements,
+giving at most \(a\) blocks to either one. Assign the two end
+strings to their nearest replacements. Each group has at most
+\(2a+1\) blocks and contains a replacement. Its product therefore
+has second color in \(I^-\), precision \(N_1\) and stage \(t+1\),
+with one further bounded-arity threshold increase. Apply induction
+on \(I^-\) to these groups. This proves the assertion.
 
 Use \(I=D\), \(t=0\) and item 2 at the required input precision. For any \((u,b)\in\langle
 F\rangle\), approximate it by a finite product at the output threshold with first color
 \(b\). Its certificate dominates \(P(u)\) and gives a witness \(N\)-close to \(u\) after
 ensuring the threshold is at least \(N\). Weaken to \(P(u)\) and let \(N\) increase.
-Closedness gives \eqref{eq:6}.
+Closedness gives \eqref{eq:6} already at \(\delta(D)\), hence also
+at \(\lambda(D)\) by retention.
 
 If the first coordinate also admits decreases, first apply this argument without those
 decreases. The resulting stages are contained in the enlarged stages by induction, and
 downward closure supplies the smaller first colors. This finishes the proof of
 Lemma~\ref{res:4.1} subject to the following finite-height argument. \qed
 
-\par\smallskip\noindent\textbf{Counting only possible corrections.}
-One can sharpen the stage bound without changing the construction.
-For an ideal \(I\) let \(I^-\) be the union of \(DgD\) over idempotents
-\(e,g\) with \(e\in I\), \(e<g\) in the compatible order and \(g=ege\).
-The local monoid argument above gives \(DgD\subsetneq DeD\). Let
-\(\delta(I)\) count the iterations of \(I\mapsto I^-\) with nonempty
-output before the first empty output. Write \(\lambda_e(D)\) for the
-maximum number of ideals in a chain of distinct principal two-sided
-ideals generated by idempotents. Then
-\[
-  0\le\delta(D)\le\lambda_e(D)-1\le\lambda(D)-1 .
-\]
-Indeed, a sequence of \(k\) nonempty outputs gives \(k\) pairs
-\((e_s,g_s)\) with \(e_{s+1}\in Dg_sD\), by tracing the last pair
-backwards. Use the ideals of \(e_1,\ldots,e_k,g_k\).
-
-Every actual replacement lands in \(I^-\). In fact \(G=EP(p)E\)
-is idempotent. We have \(G=GE\le G^2\) since \(E\le G\), and
-\(G^2\le EP(p)^3E=G\) since \(E\le P(p)\). Repeat the product
-induction with \(I^-\) in place of \(I'\). When \(I^-=\varnothing\),
-take \(N_1=N\) and still choose \(d\) by item 3. An escape would give
-a replacement in the empty ideal, so every block stays unchanged and
-no stage is spent. Otherwise absorption leaves all grouped products
-in \(I^-\) and \(\delta(I)=1+\delta(I^-)\). Thus \(\delta(D)\)
-stages suffice in \eqref{eq:6}. We retain the simpler \(\lambda(D)\)
-where only independence of the first monoid matters.
-
+\par\smallskip\noindent\textbf{A necessary correction.}
 Even one correction can be necessary. Take the one-letter alphabet,
 trivial \(B\), the generator \(a\) and \(D=\{0<1\}\) with maximum
 as product. Put \(P(x)=0\) on finite words and \(1\) elsewhere.
@@ -1330,7 +1411,9 @@ We need a bound of a different kind from \eqref{eq:10}. Fix a word \(u\), a leve
 numerical bounds \(\beta=(\beta_n,\ldots,\beta_{j+1})\) on all higher grades, including
 those in nested descriptions. We allow \emph{all} template sizes. The bound below can depend
 on \(u\) and \(\beta\). Its independence of the template sizes will let us choose these
-sizes in descending order of the levels.
+sizes in descending order of the levels. The first wqo below controls
+failure of a single finite description. The second controls failure
+of an inclusion between entire profiles.
 
 \subsection{Two well-quasi-order statements}\label{sec:7.1}
 
@@ -1499,6 +1582,8 @@ D^\infty\) with
 Use the actual stages for as many steps as needed, independently of the retained cap at
 \(j\).
 
+In \eqref{eq:12} the grid \(g\) is fixed. The witness \(s\) may
+depend on \(g\), whereas \(Q\) and the stage budget do not.
 At the initial generators take \(s=P^\infty(x)\). The condition \eqref{eq:12} is closed by
 compact projection and the closed upper conditions on \(\phi\). It is stable under
 multiplication and decreases in \(a,q\). For an idempotent auxiliary triple at \(p\), choose
@@ -1511,25 +1596,24 @@ gives the required inequality even if \(\phi\) is discontinuous. Now \(s P^\inft
 powered \(s\), witnesses the auxiliary enlargement. Its finite projection is the actual
 enlargement of an idempotent triple. This proves \eqref{eq:12} by induction.
 
-By \eqref{eq:6} at \(t=\lambda(Q)\), for \emph{every} true higher \(a\) at \(u\), the
+By the sharpened form of \eqref{eq:6} at \(t=\delta(Q)\), for \emph{every} true higher \(a\) at \(u\), the
 auxiliary triple with last coordinate \(\phi(P^\infty(u))\) is present. From \eqref{eq:11}
 and \eqref{eq:12}, the actual stage therefore contains \((u,a,\Pi_j^g(u))\) by weakening.
 This bound is independent of \(B,F\), the vector \(\alpha\), and all widths. This is where
 the ideal of \(D\) alone in Section~\ref{sec:4} is used.
 
-For a general sufficient grid, if \(G_j<\lambda(Q)\), \eqref{eq:10} gives the claim
+For a general sufficient grid, if \(G_j<\delta(Q)\), \eqref{eq:10} gives the claim
 directly. Otherwise prune the root's higher color and the individual templates witnessing
 its branches to descriptions using only the indicated bounds. With the same widths these
 descriptions are true, respectively satisfied, also with higher caps \(\beta\), by
 coherence. Use the preceding conclusion in that grid and weaken to the downset generated by
 the pruned templates. The resulting description fits the original grid as well. Coherence
-transfers it back. This proves the lemma with \(H(u,j,\beta)=\lambda(Q)\). Monotonicity in
+transfers it back. This proves the lemma with \(H(u,j,\beta)=\delta(Q)\). Monotonicity in
 \(h_j\) follows by retention of the previous stage. \qed
 
-The same argument permits \(H=\delta(Q)\) by Section~\ref{sec:4.2}.
-Only the stopping stage of the auxiliary construction changes. In
-particular the width independence here is at a fixed word and fixed
-higher grade bounds. The bound may vary with the word.
+The coarser \(H=\lambda(Q)\) suffices as well. In both cases the
+word and higher grade bounds are fixed before the widths vary.
+There is no assertion of uniformity over words.
 
 \section{Compact representatives and transfer of grades}\label{sec:8}
 
@@ -1916,64 +2000,228 @@ gives a row serving all leaves together. Enumerating finite covers
 settles the opposite case. This use of a star illustrates exactly
 where the Boolean problem needs paths of unbounded length.
 
-\subsection{One finite set of tests for all top-level trees}\label{sec:alltrees}
+\subsection{One finite model for trees with mixed indices}\label{sec:alltrees}
 
-Fix \(n\ge1\), the finite basis and the recognizing morphism of
-Section~\ref{sec:finitebases}. A finite tree has a nonempty set of
-labels at each vertex. Ask for an increasing assignment of classes
-in \(W/{\sim_n}\), with each indicated label represented in the
-assigned class. Different labels at a vertex can use different words.
-We can compute a single finite family of \(P_n\)-tests which gives
-the correct answer for \emph{every} such tree, regardless of its size.
-The finite question uses truth vectors on the family, ordered
-by inclusion, in place of classes. Only vectors realized by words
-are used. There is no prescribed class at the root.
+Fix \(n\ge1\), a finite basis as in Section~\ref{sec:finitebases}
+and a finite labeling morphism \(\mu\). Here the input labels
+need not determine the letter sets. A query is a finite rooted
+tree with a label in \(M\) at each vertex. Each edge from parent to
+child asks for \(x\le_i y\) or \(x\sim_i y\), with its own
+\(1\le i\le n\). We seek one word in \(W\) per vertex with the given
+label, serving \emph{all} incident edges. The root word is free.
+One may also specify a finite collection of regular constraints
+in advance by including their recognizers in the morphism.
 
-First, a realizable tree \(T\) has a finite certificate. Ask for a
-list passing the rules without the path query, with one row whose
-\(L_n\) contains every branch mapping weakly into \(T\) with the
-label at each vertex in the marking at its image. All edges have
-index \(n\). This is a regular inclusion test by
-Section~\ref{sec:5.2}. Indeed, if \(T\) is realizable, take
-\(K_n\ge |T|\) and \(G_n\ge |D_n|\) in Section~\ref{sec:9.2}.
-At a representative of the root class, \(\Pi_n\) contains \(T\).
-As in Section~\ref{sec:9.4}
-the full row there passes this test.
+\begin{treethm}
+From the basis, \(\mu\) and \(n\) one can compute finite families
+\(\mathcal F_i\subseteq P_i\), \(1\le i\le n\), that suffice
+simultaneously for every query. Use as points all tuples consisting
+of a label and the truth vectors on these families realized together
+by a finite word. Interpret \(\le_i\) by inclusion of the \(i\)-th
+vectors and \(\sim_i\) by equality of those vectors. A query has a
+solution in this finite structure if and only if it has a solution
+in \(W\). For the canonical families below one can compute the
+least common marker bound that suffices.
+\end{treethm}
 
-Conversely, replace each vertex of \(T\) by a chain cycling through
-its marking, attaching the child chains at its end. Every positive
-number of cycles gives a permitted branch. Attach it to the row root
-and apply Proposition~\ref{res:3.1}. For any \(r\) positive tests,
-\(r+1\) cycles at each vertex give a complete cycle there on which
-all tests are constant, since each test changes at most once along
-the chain. The retained occurrences are still comparable from parent
-to child. Exhaust \(P_n\) and take joint limits of one retained
-occurrence per label per vertex. The closed comparisons persist and
-all labels at a vertex now occur in one class.
+In particular, the tests are computed \emph{before} the tree is given.
+The result of~\cite[Theorem~3.1]{Li} decides a given tree of positive
+comparisons. To change the order of these quantifiers we will need a
+single list certifying all realizable trees. The representative classes
+used to obtain that list must be chosen starting at the \emph{lowest}
+index. The widths will then be chosen in the opposite order.
 
-Enumerate \(P_n\) and use its first \(r\) tests. The occurring vectors
-and their full sets of possible labels are computable by regular
-language operations. The trees accepted by this finite order form a
-downset generated by a finite forest. Unfold the order into all
-nonempty strict chains, marking each chain by the labels of its last
-vector. An increasing assignment maps into this forest by remembering
-the strict increases on each path. Conversely the last vectors give
-an assignment. Thus it suffices to certify every component of the
-forest by the preceding procedure.
+\par\smallskip\noindent\textbf{Normal form.}
+For a nonnegative marker bound \(r\), use at zero the basis cells,
+and at \(i>0\) all marked products with at most \(r\) markers whose
+gaps are cells of the preceding partition at the same bound. Truth
+vectors of these products define the next partition. Write \(V_r\)
+for the resulting finite structure. Regular operations compute its
+occurring tuples, which by clopenness and density are also the tuples
+occurring in \(W\). Increasing \(r\) refines the partitions. Each old
+gap is a union of new cells, so each old test is a union of new tests.
+Inductively, every fixed positive test at \(i\) is a union of tests at
+that index for all sufficiently large \(r\).
 
-At round \(s\), advance each search for \(r\le s\) by one step.
-The genuinely realizable
-trees are a downset for weak maps, so their complement has a finite
-basis by Section~\ref{sec:7.1}. Each forbidden tree fails at some
-finite prefix. Otherwise, choose words for its finitely many indicated
-labels at successively longer prefixes and take joint limits. The
-clopen tests give a realization, a contradiction. A common prefix
-therefore excludes the whole forbidden basis. At that prefix every
-component is realizable and the search succeeds. At any successful
-prefix, the assignments into the forest prove sufficiency and
-restriction of genuine comparisons proves necessity. The argument
-gives neither a prescribed root class nor an a priori estimate for
-the prefix.
+In \(V_r\) a comparison at \(i\) forces equality of every lower vector,
+by the zero-marker tests. This also holds in \(W\). Hence if two
+successive edges have indices \(i>j\), move the \(j\)-edge with its
+subtree from the middle vertex to the first. This preserves the very
+same solutions for either type of edge. The sum of depths falls, so
+we can assume nondecreasing indices on each path. First consider
+only edges asking for \(\le_i\). The normalized queries are exactly
+the \(1\)-requests of Section~\ref{sec:2.1} with grades erased.
+For the list construction first work over the refinement of \(\mu\)
+in Section~\ref{sec:finitebases}.
+
+\par\smallskip\noindent\textbf{A finite obstruction set.}
+Let \(X_j=W/{\sim_j}\), including \(X_0\), and call an ungraded
+\(j\)-request feasible in \(c\in X_{j-1}\) if it can be realized
+there. Every vertex then lies in \(c\). At \(j=n+1\) this just asks
+whether \(c\in X_n\) contains a word of the specified label.
+
+Order these requests recursively. At \(n+1\) use equality of labels.
+At \(j\) use weak maps of the \(j\)-skeletons, ordering their vertex
+decorations by the order on ungraded \((j+1)\)-requests. In particular
+the root can move. This is a wqo by Section~\ref{sec:7.1}. Feasibility
+in a fixed \(c\) is downward closed. Indeed, pull the \(j\)-classes of
+a realizing skeleton back along the weak map. At each source vertex
+realize its smaller higher request in the assigned \(j\)-class by
+induction. The resulting root words satisfy the \(j\)-edges, which
+depend only on these classes. They all remain in \(c\).
+For a fixed request feasibility is closed in \(c\), by compact
+projection of the word assignments.
+
+Consequently the infeasible \(1\)-requests with free root have a
+finite forbidden basis. Each forbidden request fails in some \(V_r\).
+Otherwise choose finite word witnesses for unbounded \(r\) and take
+joint limits at its finitely many vertices. The approximation property
+above preserves every positive comparison. The finite structures also
+have downward-closed feasibility, by the same pullback argument.
+Thus some \(V_r\) is exact on all normalized positive queries.
+This argument alone does not tell us when to stop.
+
+\par\smallskip\noindent\textbf{One list for all feasible requests.}
+Start with the finite set \(X_0\). For each class \(c\) retained at
+level \(j-1\), work in the compact ordered fiber
+\[
+                 X_j(c)=\{d\in X_j:d\subseteq c\}.
+\]
+For every \(d\) in the fiber take a neighborhood \(O_d\) there
+such that every higher request feasible in any \(e\in O_d\) is
+feasible in \(d\). To do so, exclude the closed feasibility sets of
+a finite forbidden basis at \(d\) for ungraded \((j+1)\)-requests.
+Apply Lemma~\ref{res:8.1} in the fiber, then cover the fiber by
+finitely many of its root neighborhoods. The union of the associated
+representative sets is a finite \(F_j(c)\) in this fiber.
+Every increasing \(j\)-skeleton in the fiber can be relabeled into
+\(F_j(c)\) preserving feasibility of the \emph{whole} local higher
+request at every vertex. Retain these classes and continue up to
+\(j=n\). Only finitely many fibers are used, independently of any grid.
+
+Now choose a sufficient grid as in Section~\ref{sec:9.2}, in descending
+index order. At each \(j\) also require \(K_j\) to be at least the number
+of nonempty strict chains in each \(F_j(c)\). This further lower bound
+is already fixed. We claim that every ungraded \(j\)-request feasible
+in a retained \(c\) has support at some word in \(c\) in this grid,
+with \emph{every} grade occurrence set to its cap.
+
+Induct down from labels, where the claim is immediate. Relabel a
+realizing \(j\)-skeleton into \(F_j(c)\) as above. At each vertex apply
+induction to its local higher request in its new class. Keep a supporting
+true higher color and its word, using \(u\) for the word at the root.
+For each \(j\)-child branch, map its skeleton to the tree of strict
+chains starting at its assigned class, recording only strict increases
+on a path. Use the image tree, marking each vertex with all the chosen
+higher colors mapped there. Each step stays put or appends one class.
+The last classes witness this template above \(u\), and it fits \(K_j\).
+Thus all these branches belong to \(\mathcal L_j(\Pi_j(u))\).
+Attach the full profile at \(u\) by \eqref{eq:10}. This proves the
+claim without prescribing a particular \(j\)-class for \(u\).
+
+At \(j=1\), Section~\ref{sec:9.3} now gives a single finite list
+supporting all feasible normalized positive queries after erasure
+of grades. Conversely every tree so supported is feasible by
+Proposition~\ref{res:3.1} and the basis argument of
+Section~\ref{sec:finitebases}.
+
+\par\smallskip\noindent\textbf{Stopping test.}
+Enumerate pairs of a bound \(r\) and a finite list with its ordinary
+and cyclic checks, omitting the path query. Test whether every
+normalized positive tree accepted by \(V_r\) is supported by the list
+after grade erasure. This is regular tree inclusion. A state on the
+first side records a point and the incoming index, admitting precisely
+the children allowed by the vector comparisons and the index order.
+On the second side use the rows at the root and their grammars below,
+forgetting the grade fields only after checking the list.
+Section~\ref{sec:2.5} gives the finite test. The two existence
+arguments guarantee success. At success the inclusions are
+\[
+ \{\text{feasible trees}\}\ \subseteq\ L(V_r)\
+ \subseteq\ L(\text{list})\ \subseteq\ \{\text{feasible trees}\},
+\]
+on this domain. Now project the labels back to the input \(\mu\)
+on both sides. Projection is exact since each vertex can choose its
+own refinement while keeping its entire vector tuple. In particular
+the projection of \(V_r\) is the structure built directly for \(\mu\),
+up to duplicate points. Find the least sufficient bound for \(\mu\)
+by testing inclusion of each earlier tree language for \(\mu\) in
+this projected language. The reverse inclusion holds by refinement.
+
+\par\smallskip\noindent\textbf{Agreement edges cost no further tests.}
+Suppose a normalized query with agreement edges is solved in this
+\(V_r\). For each \(i\) fix any finite set \(E_i\subseteq P_i\).
+We construct a positive tree by recursion on the skeletons. In the
+\(j\)-skeleton contract the connected components of the \(\sim_j\)-edges,
+including isolated vertices as singletons. Each component carries the
+list of its vertices' local higher requests. Replace it by a
+\(\le_j\)-chain spelling this list \(|E_j|+1\) times, recursively
+expanding the higher requests on the copies. Attach each child chain
+to the end of its parent chain. At \(n+1\) retain the label.
+In \(V_r\) use copies of the original points. Within a component their
+\(j\)-vectors agree, and moving the root of a higher expansion within
+its component leaves every lower vector unchanged. Hence the expanded
+positive tree has a solution in \(V_r\) and therefore in \(W\).
+
+In each chain of this solution a full repetition is constant on
+\(E_j\), since each test changes at most once. Keep one such repetition,
+and in each retained higher request do the same recursively.
+This selection may change the representative at a vertex, but higher
+chains stay in its actual \(\sim_j\)-class. All positive edges between
+components still hold, since every retained occurrence in the parent
+precedes every retained occurrence in the child. We have obtained
+the required labels, all positive comparisons and agreement on
+every prescribed \(E_j\) along the corresponding agreement edges.
+Compactness of the product of word spaces for the original vertices
+gives simultaneous agreement on all tests. The reverse implication is
+restriction to finite tests. This proves the theorem, including the
+least-bound assertion since positive queries are a subfamily. \qed
+
+A set of labels at a vertex required in one \(\sim_n\)-class can
+now be expressed by keeping one label there and attaching the others
+by \(\sim_n\)-edges. This recovers the single-index tree problem even
+with several labels per vertex. The free choice of root matters here.
+Appendix~\ref{sec:C} exhibits the cost of fixing a class in the
+certificate construction. No assertion here concerns graphs with
+shared descendants or tests for a prescribed profinite root.
+
+\par\smallskip\noindent\textbf{The exact unary bound.}
+Over \(\{a\}\), let \(s\ge0\) be the shortest preperiod of
+\(\mu(\varepsilon),\mu(a),\mu(a^2),\ldots\).
+For every \(n\ge1\) the least common marker bound is
+\[
+                  s\quad\text{for }\ST,\qquad
+                  \max(0,s-1)\quad\text{for }\DD .
+\]
+The period does not enter. Each label before the cycle occurs at
+just one length. For each cyclic label choose a limit point of words
+of that label with lengths tending to infinity. All these points
+agree at every level. Indeed every unary language in either hierarchy
+is finite or cofinite, by induction on the operations. A product of
+nonempty factors with a cofinite factor contains a translate of that
+factor and is cofinite.
+
+Assign a label its length if it occurs before the cycle and the
+value \(s\) otherwise. The index-one \(\ST\) vectors at bound \(s\)
+order these values by size, since they record length thresholds.
+For \(\DD\) and \(s\ge1\), bound \(s-1\) isolates each length
+below \(s\) by using empty gaps, and tests length at least \(s\)
+by requiring a nonempty final gap and empty earlier gaps. Hence
+comparison forces equal values. This is automatic for \(s=0\).
+In both cases higher comparisons force equal values by the zero-marker
+tests. Realize every vertex by its unique finite word or the chosen
+limit point for its cyclic label. These choices work simultaneously.
+
+Conversely, at any bound \(r<s\), the \(\ST\) vectors at index one
+allow agreement of the labels at lengths \(s-1,s\), which the true
+threshold \(s\) forbids. For \(\DD\), a bound \(r<s-1\) permits
+a positive edge from length \(r+1\) to \(r+2\). Every matching
+product has a nonempty gap that can be lengthened. Yet the exact
+length \(r+1\) is a positive test and the source label occurs
+only there. With least period \(p\ge1\) the image has size
+\(m=s+p\), since multiplication by \(\mu(a)\) determines the next
+label. Thus at each image size \(m\ge1\) the worst bounds are
+\(m-1\) and \(\max(0,m-2)\), attained by truncating length at \(m-1\).
 
 \par\smallskip\noindent\textbf{Chains of all lengths.}
 For the Straubing--Th\'erien basis, \(P_n=\Sigma_n(<)\)
@@ -1996,9 +2244,10 @@ family just computed proves correctness simultaneously at all lengths.
 
 \section{Executable algorithm and bounds}\label{sec:10}
 
-The reference implementation in \texttt{verify.py} uses the Python standard library.
-It implements the main theorem for the two classical bases and integer
-levels. Both searches run without a preset cutoff on list size or test precision. The small
+The reference implementation in \texttt{verify.py} uses the Python
+standard library. It implements the main theorem and the finite model
+algorithm for the two classical bases. The general finite basis in
+Section~\ref{sec:finitebases} is a mathematical extension. Both searches run without a preset cutoff on list size or test precision. The small
 constructors propose certificates to the same checker used for the exhaustive search. The
 arguments below concern unbounded time and storage.
 
@@ -2126,13 +2375,14 @@ the signatures are states of a finite deterministic automaton. A bound on their 
 Every cell is in \(B_d\) by induction, since it specifies truth and falsity of finitely many
 marked products of lower cells. Every finite list of \(B_d\)-languages is constant on the
 cells for sufficiently large \(r\), by induction on expressions. More explicitly, increasing
-the rank refines each lower partition, since the shorter tuples can be recovered by
-forgetting extra markers and projecting the lower signatures. For a given expression take
+the bound from \(r\) to \(r'\) refines each lower partition. To recover the old
+signature, keep the sets for marker counts \(0,\ldots,r\) and project each gap
+signature to the old partition. The markers within a retained tuple stay fixed. For a given expression take
 the maximum number of markers at any product node. At that bound each gap condition is a
 union of lower cells, so the tuple set decides every product and hence the Boolean
 combination. A search of at most \(m q_d(r)\) reachable pairs of signature and label
 therefore tests a finite obstruction. The implementation tries smaller depths as well, since
-\(B_d\subseteq B_n\) for \(d\le n\). Every bound at depth \(n\) is eventually tried in the
+\(B_d\subseteq B_n\) for \(d\le n\). Every positive bound at depth \(n\) is eventually tried in the
 absence of an earlier answer.
 
 The program also tries short certificates. The subgroup test takes an
@@ -2142,9 +2392,11 @@ such groups and left and right factors. At ST level one a further
 constructor uses scattered subwords. For each nonempty letter set it
 uses the elements \(peq\) over that set with \(e\) idempotent and
 containing every letter of the set. They split as \((pe)(eq)\) in the
-same set. For each nonempty local word the constructor takes the row
-with its own label and this common permission. Products of letter rows
-give the word rows by the splitting just proved. Conversely, every
+same set. For each new nonempty permission set the constructor
+uses one nonempty representative word per nonidentity local label,
+with this common permission. The representatives come from a search
+tree and hence include their nonempty prefixes. Products of letter
+rows give the word rows by the splitting just proved. Conversely, every
 permitted root label contains every local letter and has a nonempty
 local representative. Its word row therefore discharges the ST atom
 test, with the entire permission still available. The constructor also closes the resulting subsets and
@@ -2169,6 +2421,43 @@ target labels are distinguished by acceptance, and their joint pointlikeness is 
 72 rows and 132 grammar states. The upper bound in the appendix is by marked products. The
 general decision algorithm does not use the separation result for these examples.
 
+\subsubsection*{Certifying a finite tree model}
+For the two classical bases \texttt{tree\_model} implements
+Section~\ref{sec:alltrees}. A point of \(V_r\) is a reachable
+label--signature pair. The unique zero-marker tuple recovers the
+entire lower signature, hence all the vectors can be read from
+the highest one. At positive index \(i\) compare tuple sets by
+inclusion, separately for each marker count.
+
+For the stopping test check all rows, ignoring the path-query
+field. Erase their grade annotations only for the following inclusion.
+Pair a point with a grammar state of the same label, using the state's
+sort as the incoming index. Retain a pair if, for each allowed outgoing
+index, every successor point has a surviving partner among the allowed
+children of the state. Iterate deletion to stability and require
+each point to match some row at the root under the same test.
+The proof by combining failing children in Section~\ref{sec:10.2}
+applies verbatim. In particular every occurrence of a vertex uses one
+point for all its children. There are at most \(m q_n(r)s\) nonroot
+pairs and \(m q_n(r)t\) root pairs. Computing the comparisons can use
+all pairs of points, with each inclusion reading finite tuple sets.
+On an actual query, process vertices from the leaves upwards, retaining
+the points of the specified label that admit a compatible point for
+each child. For an agreement edge check both inclusions. This takes
+at most \(|V_r|^2\) pair checks per edge with the relations tabulated.
+
+In the exhaustive enumeration use the grade \emph{bound} \(g\) as \(r\).
+A list is enumerated for every sufficiently large \(g\), and once a
+list passes it continues to pass at every larger marker bound by
+refinement. A successful list must include a state of sort \(n\) to
+serve even a single reflexive \(n\)-edge. The preceding enumeration
+therefore suffices. With that list fixed, binary search from zero
+through the successful bound gives the least sufficient \(r\)
+for the supplied image, which already records the letter sets.
+An optional supplied pair of bound and list is checked directly.
+The size bounds above concern individual finite checks. They give
+no advance bound on the first successful list.
+
 \subsection{What is effective about the bound}\label{sec:10.4}
 
 One can compute a \emph{uniform recursive bound} on witness sizes by a finite batch
@@ -2177,8 +2466,9 @@ tables of size at most \(m\), units, \(a\)-tuples of letter images and letter-se
 Retain the generated monoids with consistent letter sets. For both bases and every nonempty
 target set of each, run rounds \(b=1,2,\ldots\). In round \(b\) try all lists with
 \(s+t+g\le b\) and the finite obstruction at depth \(n\) with bound \(b\). Mark each
-answered instance. Return the first round at which none remain. For \(n=0\) the base test
-suffices immediately.
+answered instance. Return the first round at which none remain.
+Return zero if the batch is empty (in particular if \(m<2^a\)) or if
+\(n=0\), when the base test suffices immediately.
 
 Every round is finite by the displayed bounds, and Section~\ref{sec:9} proves that this
 particular procedure halts. It gives a computable function of the three integers, with no
@@ -2542,12 +2832,13 @@ D_j\) with \(q\le\phi_j(s)\) and the required finite restriction in the actual s
 lifted property is closed by compact projection. Products and decreases preserve it. At an
 idempotent triple one can first take factorial powers of \(s\) and a limit, preserving the
 upper condition, then use \(sP^\infty(p)s\) with the powered \(s\). Thus \eqref{eq:12} holds
-at every stage. At \(\lambda(Q_j)\) Lemma~\ref{res:4.1} gives the goal value in the quotient
+at every stage. At \(\delta(Q_j)\) Section~\ref{sec:4.2} gives the goal value in the quotient
 for every true higher color at \(u\). Reflection gives the full profile after finite
 restriction. As in Lemma~\ref{res:7.1}, pruning handles caps other than \(\beta\), and
 \eqref{eq:10} handles a smaller sufficient cap at the index itself.
 
-Consequently \(b_j\) in \eqref{eq:A6} is an admissible value of \(H(u,j,\beta)\) in
+Consequently \(\delta(Q_j)\le |Q_j|-1\le b_j-1\) in \eqref{eq:A6},
+and \(b_j-1\) is an admissible value of \(H(u,j,\beta)\) in
 Lemma~\ref{res:7.1}. This is an explicit size estimate \emph{relative to a presentation of
 the goal}. Computing that goal for arbitrary profinite input is unnecessary for the
 two-search algorithm. In particular \eqref{eq:A6} alone does not give a bound in terms of
@@ -3172,8 +3463,9 @@ The evaluations in \texttt{Examples.lean} use one-state automata over
 the empty alphabet. They are separate from the proofs. The formal
 scope excludes the Python implementation and unnumbered arguments,
 including the padding reduction, the refinements of the stage and
-width bounds, Sections~\ref{sec:finitebases} and~\ref{sec:alltrees}, the particular estimate
-\eqref{eq:A6} and the examples in Appendix~\ref{sec:D}.
+width bounds, the finite-basis extension and the finite model theorem
+in Sections~\ref{sec:finitebases} and~\ref{sec:alltrees}, the particular
+estimate \eqref{eq:A6} and the examples in Appendix~\ref{sec:D}.
 
 \section*{Author contributions and use of AI}
 \pdfbookmark[1]{Author contributions and use of AI}{contributions}
@@ -3213,6 +3505,17 @@ Research note in W.~Li's repository, December 2026.
 Q.~Peng and P.~Wu.
 Uniform Decidability of Level-Three Covering and Dot-Depth Four Membership.
 Zenodo, December 29, 2026. \doi{10.5281/zenodo.25750476}.
+
+\bibitem{PWgroup}
+Q.~Peng and P.~Wu.
+Covering, Separation, and Membership at All Positive Integer Levels Over a Group Basis.
+Companion preprint (2026). \doi{10.5281/zenodo.25776891}.
+
+\bibitem{PWinfinite}
+Q.~Peng and P.~Wu.
+Uniform Decidability of Covering, Separation, and Membership for All Positive
+Integer Levels of the First-Order Alternation Hierarchy on Infinite Words.
+Companion preprint (2026). \doi{10.5281/zenodo.25778613}.
 
 \bibitem{Pin}
 J.-\'E.~Pin.
@@ -3279,7 +3582,7 @@ Classification of finite monoids: The language approach.
 \bibitem{WZ}
 Hao Wu and Liangran Zhao.
 Every Level of the Dot-Depth Hierarchy Is Decidable.
-\href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/01266a86f00fb88eb4fa0327baec102c4b018d7c/paper/paper.tex}{Manuscript}
+\arx{2612.46894v1}. \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/01266a86f00fb88eb4fa0327baec102c4b018d7c/paper/paper.tex}{Manuscript}
 and \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/01266a86f00fb88eb4fa0327baec102c4b018d7c/lean/DotDepth.lean\#L38296-L38301}{uniform membership program in Lean~4}, December 29, 2026.
 
 \end{thebibliography}

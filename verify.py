@@ -2,7 +2,7 @@
 """Integer-level covering, membership, evidence checking and finite tests.
 
 Run python3 -B verify.py for the suite. Import this file for member, coverable,
-pointlike, prove, recheck, layer_bundle and witness_bound. All data are local
+pointlike, prove, recheck, tree_model, layer_bundle and witness_bound. All data are local
 constants. No search needs a precomputed table or a semantic oracle.
 """
 from dataclasses import dataclass, replace
@@ -109,11 +109,16 @@ def require(ok, message):
         raise Invalid(message)
 
 
+def _array(values):
+    """A serialized array must not acquire meaning by iterating a JSON object."""
+    require(isinstance(values, (list, tuple)), "expected an array")
+    return values
+
+
 def _index_set(values):
     """Check every serialized index before equal values can collapse."""
-    require(not isinstance(values, (str, bytes, dict)), "expected an array of indices")
     indices = set()
-    for value in values:
+    for value in _array(values):
         require(type(value) is int and value >= 0, "bad index")
         indices.add(value)
     return frozenset(indices)
@@ -440,16 +445,20 @@ class Checker:
                     todo.append(more)
         return True
 
-    def check(self, labels):
-        labels = tuple(labels)
-        require(labels and all(type(x) is int and 0 <= x < len(self.mu.mul) for x in labels),
-                "bad target set")
-        require(type(self.query) is int and 0 <= self.query < len(self.rows), "no query row")
+    def check_rules(self):
+        """Validate the whole list independently of the choice of query."""
         for i in range(len(self.rows)):
             try:
                 self.check_row(i)
             except Invalid as exc:
                 raise Invalid("row {}: {}".format(i, exc)) from exc
+
+    def check(self, labels):
+        labels = tuple(labels)
+        require(labels and all(type(x) is int and 0 <= x < len(self.mu.mul) for x in labels),
+                "bad target set")
+        require(type(self.query) is int and 0 <= self.query < len(self.rows), "no query row")
+        self.check_rules()
         require(self.all_paths(self.rows[self.query].node.at(self.n), labels),
                 "query misses a finite path")
         return True
@@ -641,19 +650,24 @@ class GridCodes:
         return Certificate(tuple(states), tuple(rows), query)
 
 
-def certificates(mu, n):
-    """Exhaust all finite proof objects, in finite batches of increasing size."""
+def _graded_lists(mu, n):
+    """Pair each list with every grade bound large enough to encode it."""
     for bound in count(2):
         for s in range(1, bound):
             for r in range(1, bound - s + 1):
                 g = bound - s - r
                 for sorts in product(range(1, n + 1), repeat=s):
-                    if n not in sorts:    # the query requires a nonempty path
+                    if n not in sorts:    # full tree and nonempty path queries both need sort n
                         continue
                     codes = GridCodes(mu, n, sorts, r, g)
                     for number in range(codes.count):
-                        yield codes.decode(number)
+                        yield g, codes.decode(number)
 
+
+def certificates(mu, n):
+    """Exhaust all finite proof objects, in finite batches of increasing size."""
+    for _, cert in _graded_lists(mu, n):
+        yield cert
 
 
 def scattered_proof(mu, labels):
@@ -825,7 +839,8 @@ class DFA:
 
     @classmethod
     def from_dict(cls, d):
-        return cls(tuple(tuple(r) for r in d["transitions"]), d["start"], _index_set(d["final"]))
+        table = tuple(tuple(_array(r)) for r in _array(d["transitions"]))
+        return cls(table, d["start"], _index_set(d["final"]))
 
     def validate(self):
         q = len(self.transitions)
@@ -991,6 +1006,124 @@ class Tests:
         for a in word:
             q = self.read(q, a)
         return q
+
+
+@dataclass(frozen=True)
+class TreeModel:
+    """Points of a finite approximation and their positive successor sets.
+
+    A single point must serve all edges incident to a vertex. Agreement at
+    index i means mutual reachability in the i-th preorder.
+    """
+    labels: Tuple[int, ...]
+    successors: Tuple[Tuple[FrozenSet[int], ...], ...]
+
+    def realizes(self, labels, edges):
+        """One label per vertex, then (parent, index, agree) for vertices 1,... .
+
+        Parents precede their children. Indices along a path may decrease.
+        Only a certified model decides the question over profinite words.
+        """
+        labels, edges = tuple(labels), tuple(edges)
+        require(len(labels) == 1 + len(edges), "expected a nonempty rooted tree")
+        require(all(type(x) is int and x >= 0 for x in labels), "bad label")
+        options = [{p for p, x in enumerate(self.labels) if x == label}
+                   for label in labels]
+        for child in range(len(edges), 0, -1):
+            parent, i, agree = edges[child - 1]
+            require(type(parent) is int and 0 <= parent < child and
+                    type(i) is int and 1 <= i <= len(self.successors) and
+                    type(agree) is bool, "bad tree edge")
+            le = self.successors[i - 1]
+            options[parent] = {p for p in options[parent]
+                               if any(q in le[p] and (not agree or p in le[q])
+                                      for q in options[child])}
+        return bool(options[0])
+
+
+def _approximation(mu, basis, n, r):
+    """Reachable (label,signature) pairs, with inclusion at each level."""
+    machine = Tests(basis, n, r)
+    points = [(mu.unit, 0)]
+    seen = set(points)
+    for m, q in points:
+        for letter, a in enumerate(mu.letters):
+            point = mu.mul[m][a], machine.read(q, letter)
+            if point not in seen:
+                seen.add(point)
+                points.append(point)
+
+    levels = []
+    ids = [q for _, q in points]
+    for i in range(n, 0, -1):
+        vectors = [machine.pool[i][q] for q in ids]
+        levels.append(tuple(frozenset(t for t, w in enumerate(vectors)
+                                      if all(a <= b for a, b in zip(v, w)))
+                            for v in vectors))
+        # The unique zero-marker tuple records the whole lower signature.
+        ids = [next(iter(v[0]))[0] for v in vectors]
+    return TreeModel(tuple(m for m, _ in points), tuple(reversed(levels)))
+
+
+def _supports_model(model, cert):
+    """Inclusion on nondecreasing positive trees after grade erasure.
+
+    At every state arbitrary lists of allowed children can coexist.
+    Thus one surviving target alternative must serve all such children.
+    """
+    live = [{t for t, node in enumerate(cert.states) if node.label == label}
+            for label in model.labels]
+
+    def fits(p, node):
+        return all(not live[q].isdisjoint(node.at(i))
+                   for i in range(max(1, node.sort), len(model.successors) + 1)
+                   for q in model.successors[i - 1][p])
+
+    while True:
+        new = [{t for t in states if fits(p, cert.states[t])}
+               for p, states in enumerate(live)]
+        if new == live:
+            break
+        live = new
+    return all(any(row.node.label == label and fits(p, row.node) for row in cert.rows)
+               for p, label in enumerate(model.labels))
+
+
+def tree_model(mu, basis, n, proposal=None):
+    """Return (least marker bound, exact TreeModel, supporting certificate).
+
+    A proposal is (bound, certificate). The list must pass all the rules,
+    but its path-query field is unused. Without a proposal this implements
+    the exhaustive existence argument in Section 9.6.
+    """
+    mu.validate()
+    require(basis in ("ST", "DD") and type(n) is int and n > 0,
+            "expected a positive level")
+    candidates = (_graded_lists(mu, n) if proposal is None else (proposal,))
+    for r, cert in candidates:
+        try:
+            Checker(mu, basis, n, cert).check_rules()
+        except Invalid:
+            if proposal is not None:
+                raise
+            continue
+        model = _approximation(mu, basis, n, r)
+        if not _supports_model(model, cert):
+            if proposal is not None:
+                raise Invalid("list misses a tree in the finite model")
+            continue
+        # The checked list now accepts exactly the true positive trees.
+        # Refinement makes inclusion monotone in the marker bound.
+        low = -1
+        while low + 1 < r:
+            mid = (low + r) // 2
+            candidate = _approximation(mu, basis, n, mid)
+            if _supports_model(candidate, cert):
+                r, model = mid, candidate
+            else:
+                low = mid
+        return r, model, cert
+    raise Invalid("missing tree certificate")
 
 
 def _freeze_labels(mu, labels):
@@ -1176,7 +1309,7 @@ def solve(d):
     language = DFA.from_dict(d["language"])
     if "against" in d:
         return {"coverable": coverable(basis, n, language,
-                                       [DFA.from_dict(x) for x in d["against"]])}
+                                       [DFA.from_dict(x) for x in _array(d["against"])])}
     return {"member": member(basis, n, language)}
 
 
@@ -1383,18 +1516,22 @@ def encode(cert):
 
 def decode(raw):
     def node(x):
-        m, h, allow = x
-        return Node(m, tuple(h), tuple(_index_set(a) for a in allow))
+        m, h, allow = _array(x)
+        return Node(m, tuple(_array(h)), tuple(_index_set(a) for a in _array(allow)))
 
     def rule(r):
+        require(_array(r), "empty rule")
         if r[0] == "ins":
             require(len(r) == 4, "bad insertion fields")
             return r[0], r[1], r[2], _index_set(r[3])
         return tuple(r)
 
-    return Certificate(tuple(node(x) for x in raw["states"]),
-                       tuple(Row(node(x), rule(r)) for x, r in raw["rows"]),
-                       raw["query"])
+    def row(x):
+        root, justification = _array(x)
+        return Row(node(root), rule(justification))
+
+    return Certificate(tuple(node(x) for x in _array(raw["states"])),
+                       tuple(row(x) for x in _array(raw["rows"])), raw["query"])
 
 
 def setup(problem):
@@ -1402,7 +1539,7 @@ def setup(problem):
     require(base in ("ST", "DD") and type(n) is int and n >= 0, "invalid hierarchy")
     inputs = [DFA.from_dict(problem["language"])]
     if "against" in problem:
-        inputs.extend(DFA.from_dict(d) for d in problem["against"])
+        inputs.extend(DFA.from_dict(d) for d in _array(problem["against"]))
         mu, regions = recognize(inputs)
         key = "coverable"
     else:
@@ -1450,14 +1587,15 @@ def recheck(bundle):
     if result[key]:
         tests = bundle["tests"]
         require(type(tests) is list, "expected a menu of signatures")
-        for d, r in tests:
+        for test in tests:
+            d, r = _array(test)
             require(type(d) is int and 0 <= d <= n and type(r) is int and r >= 0,
                     "out of range test")
         for labels in choices(regions):
             require(any(separated(mu, base, d, r, labels) for d, r in tests),
                     "some choice is not excluded by the tests")
     else:
-        labels = _freeze_labels(mu, bundle["labels"])
+        labels = _freeze_labels(mu, _array(bundle["labels"]))
         require(all(labels & s for s in regions), "obstruction misses a language")
         if n == 0:
             require(base == "ST" or len({bool(mu.alph[x]) for x in labels}) == 1,
@@ -1488,12 +1626,18 @@ def main():
     cmd.add_argument("level", type=int)
     cmd.add_argument("base", choices=("ST", "DD"))
     args = cli.parse_args()
+    if args.op in ("check", "prove"):
+        try:
+            data = json.load(args.file)
+        finally:
+            if args.file is not sys.stdin:
+                args.file.close()
     if args.op == "check":
-        result = recheck(json.load(args.file))
+        result = recheck(data)
         print(json.dumps(dict(verified=True, result=result)))
         return
     if args.op == "prove":
-        bundle = prove(json.load(args.file))
+        bundle = prove(data)
     else:
         bundle = layer_bundle(args.level, args.base)
     recheck(bundle)
@@ -2208,6 +2352,8 @@ class SearchTests(unittest.TestCase):
         self.assertFalse(check_answer(MU, "ST", 1, [0, 1], Answer(False, 1, True)))
 
     def test_small_uniform_bound(self):
+        self.assertEqual(witness_bound(1, 2, 3)["sufficient_round"], 0)
+        self.assertEqual(witness_bound(0, 0, 1)["sufficient_round"], 0)
         data = witness_bound(5, 2, 5)
         self.assertEqual((data["morphisms"], data["instances"], data["pointlike"]),
                          (9, 526, 92))
@@ -2337,6 +2483,80 @@ class AperiodicTests(unittest.TestCase):
                     check(mu, "DD", n, replace(p, rows=p.rows[:p.query + 1]), labels)
 
 
+class TreeModelTests(unittest.TestCase):
+    @staticmethod
+    def unary(basis, n):
+        # One possible word for the empty label and one for the nonempty
+        # label suffice here. At ST index 1 the former can grow to either.
+        mu, _ = recognize([DFA(((0,),), 0, frozenset())])
+
+        def node(x, incoming):
+            def starts(i):
+                if i < incoming:
+                    return frozenset()
+                options = (0, 1) if i == 1 and x == 0 and basis == "ST" else (x,)
+                return frozenset(2 * (i - 1) + y for y in options)
+            return Node(x, (0,) * (n - incoming), tuple(starts(i) for i in range(1, n + 1)))
+
+        states = tuple(node(x, i) for i in range(1, n + 1) for x in (0, 1))
+        rows = tuple(Row(node(x, 0), ("atom", x - 1)) for x in (0, 1))
+        return mu, Certificate(states, rows, 0)
+
+    def test_minimum_and_agreement(self):
+        for basis in ("ST", "DD"):
+            mu, c = self.unary(basis, 2)
+            r, model, _ = tree_model(mu, basis, 2, (2, c))
+            self.assertEqual(r, int(basis == "ST"))
+            self.assertEqual(model.realizes([0, 0, 1], [(0, 2, True), (1, 1, False)]),
+                             basis == "ST")
+            self.assertFalse(model.realizes([0, 1], [(0, 1, True)]))
+            self.assertFalse(model.realizes([0, 1], [(0, 2, False)]))
+            self.assertTrue(model.realizes([1, 1, 1], [(0, 1, True), (0, 2, True)]))
+            with self.assertRaisesRegex(Invalid, "misses"):
+                tree_model(mu, basis, 2, (r, replace(c, rows=c.rows[1:])))
+        mu, c = self.unary("ST", 2)
+        with self.assertRaisesRegex(Invalid, "misses"):
+            tree_model(mu, "ST", 2, (0, c))
+        with self.assertRaisesRegex(Invalid, "nonconstant"):
+            tree_model(mu, "DD", 2, (0, c))
+
+    def test_empty_alphabet_search(self):
+        mu, _ = recognize([DFA(((),), 0, frozenset())])
+        for basis in ("ST", "DD"):
+            r, model, cert = tree_model(mu, basis, 1)
+            self.assertEqual(r, 0)
+            self.assertEqual(tree_model(mu, basis, 1, (r, cert))[1], model)
+            self.assertTrue(model.realizes([0, 0], [(0, 1, True)]))
+
+    def test_unary_thresholds(self):
+        # Section 9.6. Check both sides of the sharp threshold, without
+        # asking the general search to discover the supporting lists.
+        for s, period in product(range(1, 5), range(1, 4)):
+            m = s + period
+            rows = tuple((x + 1 if x + 1 < m else s,) for x in range(m))
+            mu, _ = recognize([DFA(rows, 0, frozenset())])
+            self.assertEqual(len(mu.mul), m)
+            for basis, r in (("ST", s), ("DD", s - 1)):
+                exact = _approximation(mu, basis, 2, r)
+                for x, y in product(range(m), repeat=2):
+                    u, w = min(x, s), min(y, s)
+                    self.assertEqual(exact.realizes([x, y], [(0, 1, False)]),
+                                     (u <= w if basis == "ST" else u == w))
+                    self.assertEqual(exact.realizes([x, y], [(0, 1, True)]), u == w)
+                    self.assertEqual(exact.realizes([x, y], [(0, 2, False)]), u == w)
+                self.assertTrue(exact.realizes(range(s, m), [(0, 2, True)] * (period - 1)))
+                if r:
+                    smaller = _approximation(mu, basis, 2, r - 1)
+                    self.assertTrue(smaller.realizes([s - 1, s], [(0, 1, basis == "ST")]))
+
+    def test_one_point_must_serve_both_children(self):
+        le = tuple(map(frozenset, ((0, 2), (1, 3), (2,), (3,))))
+        model = TreeModel((0, 0, 1, 2), (le,))
+        for child in (1, 2):
+            self.assertTrue(model.realizes([0, child], [(0, 1, False)]))
+        self.assertFalse(model.realizes([0, 1, 2], [(0, 1, False)] * 2))
+
+
 class EvidenceTests(unittest.TestCase):
     def test_example_bundles(self):
         for raw in EXAMPLES.values():
@@ -2352,6 +2572,22 @@ class EvidenceTests(unittest.TestCase):
                     p = dict(basis=base, level=0, against=against,
                              language=dict(transitions=[[]], start=0, final=final))
                     self.assertEqual(recheck(prove(p)), {"coverable": not final})
+
+    def test_empty_containers_are_not_empty_arrays(self):
+        dfa = dict(transitions=[[]], start=0, final=[0])
+        for malformed in ("", {}):
+            with self.assertRaises(Invalid):
+                DFA.from_dict(dict(dfa, transitions=[malformed]))
+            p = dict(basis="DD", level=0, language=dfa, against=malformed)
+            for run in (prove, solve):
+                with self.assertRaises(Invalid):
+                    run(p)
+            with self.assertRaises(Invalid):
+                recheck(dict(problem=p, result={"coverable": False}, labels=[0]))
+            raw = encode(elementary_proof(MU, 1, {0}))
+            raw["states"][0][1] = malformed
+            with self.assertRaises(Invalid):
+                decode(raw)
 
     def test_level_five_archive_and_corruptions(self):
         raw = EXAMPLES["layers-dd5.evidence.json"]
