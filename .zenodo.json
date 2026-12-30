@@ -3,7 +3,6 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.4",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -15,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We give a single algorithm for covering at every integer level of the dot-depth and Straubing–Thérien hierarchies. The level, the choice of hierarchy, the alphabet and the automata for the languages are all inputs. Separation and membership follow at the same level. A failure of covering amounts to finding representatives of several monoid elements that agree on all tests of that level. We certify this agreement by finite systems of rules for trees of comparisons. A well-founded order on paths and grades justifies cyclic uses of the rules. For completeness, we bound the number of enlargement stages by a chain of principal ideals in one ordered monoid. A well-quasi-order on downsets of finite trees then gives a finite quotient that detects an entire prescribed profile, independently of tree size. This permits successive choices of the size bounds at all levels. Interleaving certificate enumeration with a search for distinguishing tests yields a terminating procedure. The Lean 4 companion proves the main theorem for complete deterministic finite automata, including termination of the three decision procedures, and all fourteen numbered results from Proposition 3.1 through Theorem C.1.",
+  "description": "A single algorithm decides finite-list covering, separation and membership at any input integer level of the dot-depth and Straubing–Thérien hierarchies. A finite ordered quotient tests inclusion of a prescribed profile at all widths. The stage bound depends only on that quotient. The construction extends to an input finite quotient-closed Boolean basis. At a fixed positive index one can compute a finite family of tests for all finite trees of comparisons with free choice of the root class. The archived Lean 4 proofs cover the main theorem for complete deterministic automata over the two classical bases and all fourteen numbered statements. The additional results for general finite bases and trees are proved in the text.",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25756216",
@@ -35,5 +34,6 @@
       "orcid": "0009-0009-2486-2485",
       "type": "ContactPerson"
     }
-  ]
+  ],
+  "version": "1.1.0"
 }

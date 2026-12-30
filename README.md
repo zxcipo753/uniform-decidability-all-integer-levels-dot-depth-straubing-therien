@@ -1,42 +1,48 @@
 # Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing–Thérien Hierarchies
 
-Qian Peng and Peiwei Wu · December 29, 2026 · v1.0.4
+Qian Peng and Peiwei Wu · December 29, 2026
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Verifier](verify.py) · [Citation](CITATION.cff)
+Correspondence to Qian Peng at [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
+
+[Manuscript](main.tex) · [Python implementation](verify.py) · [Formal proofs](DotDepthStraubingTherien-lean4-e2e.tar.gz) · [Citation](CITATION.cff)
 
 The algorithm takes an integer level, a choice of hierarchy, and automata for a language and a finite list of languages to avoid. It decides whether finitely many languages at that level cover the first language while each misses at least one language on the list. A single avoidance language gives separation. Taking the complement of the input language as the avoidance language gives membership.
 
 At level zero, ST has one class and DD distinguishes the empty word from nonempty words. Section 1 also treats the alternative finite/cofinite convention for dot-depth. The code implements the two finite bases. At positive integer levels the two dot-depth conventions agree.
 
+Section 9.5 extends the mathematical construction to any input finite quotient-closed Boolean basis. Section 9.6 computes a single family of tests for all finite trees of comparisons at one positive index, allowing the root class to vary. For Straubing–Thérien this gives an automaton for the language of chains of all lengths.
+
 ## Lean 4 companion
 
 The companion proves the main theorem for complete deterministic finite automata, including the empty alphabet and the empty list of languages to avoid. For either basis and every integer level, `cover_correct`, `separate_correct` and `member_correct` give the precise conditions under which the three terminating procedures return true. The proof gives no running-time bound.
 
-The proofs cover all fourteen numbered results from Proposition 3.1 through Theorem C.1. At the original width in Theorem C.1 the exclusion holds for every choice of the new grades. One extra vertex suffices at the original idempotent. The evaluations in `Examples.lean` use one-state automata over the empty alphabet. The Python implementation, expository remarks and unnumbered examples in Appendix D are separate from these proofs.
+The [archived project](https://doi.org/10.5281/zenodo.25767332) also proves all fourteen numbered statements from Proposition 3.1 through Theorem C.1. These statements and the main theorem have unchanged text. In Theorem C.1 the exclusion at the original width holds for every choice of the new grades. One extra vertex suffices at the original idempotent. Proposition A.4 uses a common cutoff and a different counting bound in the formal proof.
 
-### Check the archived evidence offline
+The separate evaluations in `Examples.lean` use one-state automata over the empty alphabet. The Python implementation and unnumbered arguments, including the padding reduction, the sharper stage and width bounds, Sections 9.5 and 9.6, the particular estimate (A6) and the examples in Appendix D, lie outside the formal scope.
 
-Place `DotDepthStraubingTherien-lean4-e2e-v104.tar.gz` beside `main.tex` and `verify.py`. Use a fresh directory, Python 3.8 or later and XZ Utils. The archive contains the project files at its root.
+### Inspect the proofs
 
-```sh
-mkdir LEAN_BUNDLE
-tar -xzf DotDepthStraubingTherien-lean4-e2e-v104.tar.gz -C LEAN_BUNDLE
-( cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS && python3 -I -B verify_evidence.py ../main.tex )
-```
-
-The verifier checks the saved build records, declarations, references and statement map against the supplied source. The companion README explains how to repeat the builds separately.
-
-## Reproduce the Python checks and rebuild the paper
-
-Use Python 3.8 or later. The verifier uses only the standard library and runs from a single file. Check the distributed files before rebuilding. The optional last command requires Tectonic with the TeX resources already cached.
+Extract the package into a fresh directory beside the manuscript. The outer index binds the current files to the unchanged theorem statements. The directory `archive` retains the sources, kernel export, manifests, logs and original evidence checker from the published project. That checker uses the source hashes of the archived editions. See the extracted `README.md` for the corresponding historical input and `SCOPE.md` for the current statement locations.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-python3 -B verify.py
+mkdir LEAN_BUNDLE
+tar -xzf DotDepthStraubingTherien-lean4-e2e.tar.gz -C LEAN_BUNDLE
+shasum -a 256 -c LEAN_BUNDLE/manuscript.sha256
+( cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS )
+( cd LEAN_BUNDLE/archive && shasum -a 256 -c SHA256SUMS )
+```
+
+## Reproduce the Python checks and build the paper
+
+The program uses Python 3.8 or later and the standard library. It implements covering, separation and membership for the two classical bases at integer levels. The second command builds the paper with Tectonic and previously cached TeX resources.
+
+```sh
+python3 -B -W error verify.py
 SOURCE_DATE_EPOCH=1798516800 tectonic --only-cached -Z deterministic-mode main.tex
 ```
 
-The tests exercise the finite proof rules, regrading, path queries, signature automata, searches and evidence checks. They include a regression for one-shot iterators and compare the eight-state example in Appendix D with its stored certificate. The source assembly test uses a frozen text fixture and the digest of the original numbered sections. The package checksums cover the typeset manuscript and its LaTeX source.
+The tests exercise the proof rules, regrading, path queries, signature automata, searches and evidence checks. They follow a one-shot iterator across successive marker bounds, reject malformed labels before deduplication and compare the eight-state example in Appendix D with its stored certificate. When an automatic shortcut is rejected, the search continues. Passing an explicit `proposal` to `pointlike` at a positive level asks for a direct check and an invalid certificate raises `Invalid`.
 
 ## Check the level-five example
 

@@ -23,7 +23,7 @@
 \widowpenalty=10000
 \displaywidowpenalty=10000
 \title{Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing--Th\'erien Hierarchies}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}} \and Peiwei Wu}
 \date{December 29, 2026}
 
 \makeatletter
@@ -34,7 +34,20 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a single algorithm for covering at every integer level of the dot-depth and Straubing--Th\'erien hierarchies. The level, the choice of hierarchy, the alphabet and the automata for the languages are all inputs. Separation and membership follow at the same level. A failure of covering amounts to finding representatives of several monoid elements that agree on all tests of that level. We certify this agreement by finite systems of rules for trees of comparisons. A well-founded order on paths and grades justifies cyclic uses of the rules. For completeness, we bound the number of enlargement stages by a chain of principal ideals in one ordered monoid. A well-quasi-order on downsets of finite trees then gives a finite quotient that detects an entire prescribed profile, independently of tree size. This permits successive choices of the size bounds at all levels. Interleaving certificate enumeration with a search for distinguishing tests yields a terminating procedure.
+One algorithm decides finite-list covering at every integer level \(n\ge0\)
+of the dot-depth and Straubing--Th\'erien hierarchies, given \(n\), the
+hierarchy, the finite alphabet and the input automata. Separation and
+membership follow at the same level. Our earlier covering algorithm
+treated level three. Independently and contemporaneously, Wu and Zhao
+obtained dot-depth covering by simultaneous agreement of automaton
+states. We give a direct proof for both hierarchies. Its main step
+bounds the grade needed at a given word before fixing the sizes of
+the trees that describe its successors. We count strict drops of
+principal ideals in one finite monoid and use a well-quasi-order to
+test a prescribed profile at all widths at once. Changing the bottom
+tests gives integer-level covering over any finite quotient-closed
+Boolean basis supplied as input. The proof gives no elementary time
+bound.
 \end{abstract}
 
 \section*{Introduction}
@@ -91,24 +104,57 @@ and right quotients by words. For a prevariety \(\mathcal D\) and
 \(\mathcal C=\BPol(\mathcal D)\), Place and Zeitoun proved that decidable
 \(\mathcal C\)-covering implies decidable \(\BPol(\mathcal C)\)-membership
 \cite[Corollary 58 of the full paper]{PZ24}. Their level-two covering
-result yields level-three membership for both hierarchies
+result~\cite[Corollaries 3.11 and 3.12]{PZ2} yields level-three membership for both hierarchies
 \cite[Corollary 60]{PZ24}. See also the December 2026 treatment
 \cite[Corollary 12.3, Theorem 12.6 and Corollary 12.7]{PZ26}.
 A second use of the implication would require \(\BPol(\mathcal C)\)-covering.
 The membership conclusion alone supplies no such premise.
 
 Our earlier paper~\cite{PW} proves level-three covering and obtains
-level-four membership by this implication. Its proof uses repeated chains,
-graded insertions and cyclic references, with a cap \(H=|M\times D_2|\)
-in the notation of that paper. Wentao Li and ChatGPT~\cite{Li} decide
-separation and covering at strict half levels and simultaneous realization
-of a given finite tree of positive comparisons. Their note on the Boolean step
-\cite{LiNote} leaves a simultaneous test involving two incomparable
-idempotents. We use their two-precision construction
-\cite[Proposition 4.1]{Li} and their repeated lifting of a cut
-\cite[Proposition 6.1]{Li}. We give the arguments here, including the
-finite-height form of Simon's factorization forest theorem~\cite{Simon}.
-No decision theorem from these preprints is needed.
+level-four membership for both hierarchies by this implication. Here we
+pass from three to an arbitrary input level for covering itself. The earlier
+proof already uses repeated chains, graded insertions and cyclic references,
+with a cap \(H=|M\times D_2|\) in its notation.
+
+Independently and contemporaneously, Wu and Zhao~\cite[Section~2]{WZ}
+decide simultaneous agreement for an arbitrary finite list of DFA states,
+uniformly in the integer dot-depth level over finite nonempty alphabets.
+Taking tuples of final states in a product automaton gives exactly the
+finite-list covering problem above for dot-depth. They also obtain
+separation and membership, and deduce half-level membership by
+\cite[Theorem~50]{PZ19}. Their formalization includes a single program
+for membership on encoded inputs, with the level as an argument.
+The empty alphabet here is a degenerate case.
+
+At positive integer levels, covering for the two hierarchies is
+interreducible. The successor transfer of Place and Zeitoun
+\cite[Theorem~4.12 and Proposition~6.2]{PZSucc} reduces dot-depth to
+Straubing--Th\'erien. We give the reverse reduction by padding in
+Section~\ref{sec:1.2}. Thus the dot-depth result of~\cite{WZ} also
+suffices for covering in both classical hierarchies by reduction.
+The proofs also share several tools. Wu and Zhao use strict growth
+of the number of two-sided divisors, well-quasi-ordering of trees,
+compact ordered spaces and stabilization on finite families of shapes
+\cite[Sections~3 and~8--10]{WZ}. Here we use a finite ordered quotient
+that recognizes containment of an entire prescribed profile. Its ideal
+chains control the grade at one coordinate. Our proof treats
+the two bases directly, isolating the dependence on the basis in the
+bottom tests. Section~\ref{sec:finitebases} uses this to handle any
+given finite quotient-closed Boolean algebra. For such bases the
+level-one covering theorem is due to Place and Zeitoun
+\cite[Theorem~3.7]{PZ2}.
+
+For half levels, the manuscript in Li's repository~\cite{Li} decides
+separation, covering and simultaneous realization of a given finite tree
+of positive comparisons over finite bases. The accompanying
+note~\cite{LiNote} isolates a remaining Boolean test involving two
+incomparable idempotents. We use the two-precision
+construction~\cite[Proposition 4.1]{Li} and repeated lifting of a
+cut~\cite[Proposition 6.1]{Li}. We give the arguments here, including
+the finite-height form of Simon's factorization forest theorem~\cite{Simon}.
+The preprint of Barloy et al.~\cite{BCPS} on quantifier alternation was
+withdrawn following a gap in its Lemma~19. No decision theorem from
+these preprints is needed.
 
 In Proposition 4.1 of~\cite{Li} the stage bound is \(H=|B\times D|\)
 for fixed finite monoids. At arbitrary depth the first monoid encodes
@@ -120,18 +166,15 @@ profile at all widths. The resulting bound \(\lambda(Q)\) on stages
 is independent of every width. This is the uniformity needed to pass
 from a fixed number of levels to an arbitrary input \(n\).
 
-Our theorem concerns integer levels. Covering at strict half-integer
-levels \(n+\tfrac12\), extensions to arbitrary starting varieties and
-explicit complexity estimates, in particular elementary bounds, remain
-outside the result. The witness bound in Section~\ref{sec:10.4} is
-computable by a terminating search.
-
-Wu and Zhao~\cite{WZ} decide simultaneous agreement for tuples of automaton
-states at every integer level of dot-depth over finite nonempty alphabets.
-They derive covering, separation and membership. Their public Lean~4 theorem
-concerns membership. Our algorithm takes the hierarchy as an input and decides
-all three problems uniformly for both dot-depth and Straubing--Th\'erien
-at every integer level, including the case of the empty alphabet.
+Section~\ref{sec:alltrees} extracts one finite family of positive
+tests for all finite trees of comparisons at one index, with a free
+choice of root class. On paths for Straubing--Th\'erien this computes
+an automaton for the language of \(\Sigma_n(<)\)-chains of all lengths
+for \(n\ge1\), as defined in~\cite[Section~5.1]{PZChains}. The witness bound in
+Section~\ref{sec:10.4} is computable by a terminating search.
+It gives no elementary or primitive-recursive
+estimate. The Lean~4 companion proves the main theorem for complete DFAs
+and the fourteen numbered results for the scope stated below.
 
 \subsection*{Why a tree of comparisons is needed}
 Fix a finite recognizing morphism \(\mu\) and call its values labels.
@@ -294,7 +337,7 @@ complements. It thus contains \(B_{i-1}\), which proves the equality using idemp
 polynomial closure.
 
 The following facts hold for every positive index. We include the power argument used in the
-comparison calculus of Li and ChatGPT~\cite[Section 2]{Li}.
+comparison calculus of~\cite[Section 2]{Li}.
 
 \begin{enumerate}
 \item The preorders are closed, multiplicative, and \(\le_i\) implies \(\sim_{i-1}\).
@@ -379,6 +422,48 @@ its finite words. Hence the two stated alternatives are exhaustive and sufficien
 Common-word existence is a product-automaton reachability test. Infinitude amounts to a
 reachable cycle of positive length from which a final state is reachable, since such a cycle
 can be repeated and any sufficiently long accepting run repeats a state.
+
+\subsubsection*{Comparing the two covering problems}
+
+Fix \(n\ge1\). Add a fresh letter \(\#\) and let \(\rho\) erase it.
+Replace every input language \(L\) by \(\rho^{-1}L\), adding a loop on
+\(\#\) at each state. This one transformation reduces Straubing--Th\'erien
+covering to dot-depth covering at level \(n\). In one direction, pull a
+cover back under \(\rho\). Preimages of marked products use the same
+markers and the preimages of their gaps, since no marker is \(\#\).
+The trivial basis pulls back into the dot-depth basis.
+
+For the converse, let \(\tau_t\) be the morphism sending each original
+letter \(a\) to \(\#^t a\#^t\). For each language at dot-depth level
+\(n\), its inverse image under \(\tau_t\) belongs to level \(n\) of
+Straubing--Th\'erien for all sufficiently large \(t\).
+At level one consider a product with \(r\) markers and take \(t>2r\).
+On nonempty inputs, the markers other than \(\#\) must spell a scattered
+subword. Between consecutive such markers, and at both ends, only
+\(\#\)-markers remain to be placed. Each of these segments has at least
+\(t\) letters and has padding at both ends, possibly a single run of
+padding. A match requires every gap language in the segment to be
+nonempty and at least one to allow a nonempty word. These conditions
+suffice. Leave one such gap to absorb the middle, fitting the markers
+and the other gaps from the two ends, with at most one pad per other
+gap. The same argument covers a product with only \(\#\)-markers.
+Thus a scattered-subword test or the empty language suffices on
+nonempty inputs. The empty word can be tested separately in \(B_1\).
+
+For the induction step group the markers according to the letter blocks
+\(\tau_t(a)\) in which they lie. Enumerate the marked input letters and
+the positions of the markers within their blocks. Gaps inside a block
+are checked directly. Every other gap imposes a condition
+\(x\tau_t(w)y\in U\) on an intervening input word \(w\), with fixed end
+pieces \(x,y\) and a lower-level language \(U\). Only finitely many
+two-sided quotients of each \(U\) exist, even as \(t\) varies. Apply
+induction to all of them before choosing \(t\). This gives a finite
+union of marked products at the required level, also for zero markers.
+Inverse images commute with Boolean operations. Finally choose one
+\(t\) for the entire finite dot-depth cover and pull it back along
+\(\tau_t\). Since \(\rho\tau_t\) is the identity, coverage and every
+avoidance condition are preserved. The reduction itself never needs
+to know \(t\).
 
 \section{A finite positive certificate}\label{sec:2}
 
@@ -710,7 +795,7 @@ pointlikeness. \qed
 
 \section{A finite enlargement lemma}\label{sec:4}
 
-The two-precision method of Wentao Li and ChatGPT~\cite[Proposition 4.1]{Li} uses
+The two-precision method of~\cite[Proposition 4.1]{Li} uses
 \(H=|B\times D|\). In our fixed-level application~\cite{PW} this gives \(H=|M\times D_2|\).
 Here we prove an ordered-monoid form in which the number of stages depends only on the last
 coordinate. The other coordinates may still affect the precision of approximation and the
@@ -864,6 +949,41 @@ If the first coordinate also admits decreases, first apply this argument without
 decreases. The resulting stages are contained in the enlarged stages by induction, and
 downward closure supplies the smaller first colors. This finishes the proof of
 Lemma~\ref{res:4.1} subject to the following finite-height argument. \qed
+
+\par\smallskip\noindent\textbf{Counting only possible corrections.}
+One can sharpen the stage bound without changing the construction.
+For an ideal \(I\) let \(I^-\) be the union of \(DgD\) over idempotents
+\(e,g\) with \(e\in I\), \(e<g\) in the compatible order and \(g=ege\).
+The local monoid argument above gives \(DgD\subsetneq DeD\). Let
+\(\delta(I)\) count the iterations of \(I\mapsto I^-\) with nonempty
+output before the first empty output. Write \(\lambda_e(D)\) for the
+maximum number of ideals in a chain of distinct principal two-sided
+ideals generated by idempotents. Then
+\[
+  0\le\delta(D)\le\lambda_e(D)-1\le\lambda(D)-1 .
+\]
+Indeed, a sequence of \(k\) nonempty outputs gives \(k\) pairs
+\((e_s,g_s)\) with \(e_{s+1}\in Dg_sD\), by tracing the last pair
+backwards. Use the ideals of \(e_1,\ldots,e_k,g_k\).
+
+Every actual replacement lands in \(I^-\). In fact \(G=EP(p)E\)
+is idempotent. We have \(G=GE\le G^2\) since \(E\le G\), and
+\(G^2\le EP(p)^3E=G\) since \(E\le P(p)\). Repeat the product
+induction with \(I^-\) in place of \(I'\). When \(I^-=\varnothing\),
+take \(N_1=N\) and still choose \(d\) by item 3. An escape would give
+a replacement in the empty ideal, so every block stays unchanged and
+no stage is spent. Otherwise absorption leaves all grouped products
+in \(I^-\) and \(\delta(I)=1+\delta(I^-)\). Thus \(\delta(D)\)
+stages suffice in \eqref{eq:6}. We retain the simpler \(\lambda(D)\)
+where only independence of the first monoid matters.
+
+Even one correction can be necessary. Take the one-letter alphabet,
+trivial \(B\), the generator \(a\) and \(D=\{0<1\}\) with maximum
+as product. Put \(P(x)=0\) on finite words and \(1\) elsewhere.
+This is multiplicative since factors of finite words are finite, and
+its upper conditions are closed since finite words are isolated.
+At \(a^\omega\) stage zero has only the value \(0\), whereas the first
+enlargement gives \(1\). Here \(\delta(D)=1\).
 
 \subsection{The bounded-height factorization used above}\label{sec:4.3}
 
@@ -1406,6 +1526,11 @@ the pruned templates. The resulting description fits the original grid as well. 
 transfers it back. This proves the lemma with \(H(u,j,\beta)=\lambda(Q)\). Monotonicity in
 \(h_j\) follows by retention of the previous stage. \qed
 
+The same argument permits \(H=\delta(Q)\) by Section~\ref{sec:4.2}.
+Only the stopping stage of the auxiliary construction changes. In
+particular the width independence here is at a fixed word and fixed
+higher grade bounds. The bound may vary with the word.
+
 \section{Compact representatives and transfer of grades}\label{sec:8}
 
 There are two different finiteness issues. We must carry large families of branches above a
@@ -1653,7 +1778,8 @@ Finally at \(v\) start with \eqref{eq:13} and successively attach all full coord
 supports the joined request just constructed, contradicting failure. This proves
 Lemma~\ref{res:9.1}. \qed
 
-Choose \(K_n=1\) and \(G_n\ge |D_n|\). For \(i=n,n-1,\ldots,2\) choose \(K_{i-1}\) by
+Choose any \(K_n\ge1\) and \(G_n\ge |D_n|\). The main theorem needs
+only \(K_n=1\). For \(i=n,n-1,\ldots,2\) choose \(K_{i-1}\) by
 Lemma~\ref{res:9.1} and then \(G_{i-1}\ge |D_{i-1}|\). The earlier choices still work
 because the lemma quantifies over \emph{all} sufficient completions. Thus no fixed point of
 mutually dependent size bounds is assumed.
@@ -1721,10 +1847,158 @@ Section~\ref{sec:1.2}. This proves the main theorem. The computable witness boun
 Section~\ref{sec:10.4} follows from termination. No elementary or primitive-recursive
 running-time estimate follows from this argument. \qed
 
+\subsection{Changing the finite basis}\label{sec:finitebases}
+
+The construction gives uniform finite-list covering at every integer
+level over \emph{any finite quotient-closed Boolean algebra of regular
+languages supplied as input}. One may give the basis by a morphism
+\(\eta:A^*\twoheadrightarrow N\) to a finite monoid, taking all unions
+of its fibers. Indeed, agreement on a finite algebra given by automata
+is a finite-index congruence by quotient closure. Its classes are the
+nonempty Boolean cells, computable together with representatives, so
+concatenating representatives gives the table for \(N\). At zero test
+the cells directly. We describe all the changes at positive levels.
+
+Put \(J=\eta^{-1}(1_N)\). The exact sets of successors of the atoms
+at index one are
+\[
+   \{y:\varepsilon\le_1 y\}=J,\qquad
+   \{y:a\le_1 y\}=J a J\quad(a\in A),
+\]
+where regular languages again denote their clopen extensions. The
+right sides are positive tests true at the respective atoms.
+Conversely a marked product containing \(\varepsilon\) has no marker.
+One containing \(a\) has either no marker, in which case its gap
+contains the entire fiber of \(a\), or the one marker \(a\) with
+both gaps containing \(J\). This proves the equalities. The same
+factorization at a letter is used in~\cite[Section~5]{Li}.
+
+Refine \(\mu\) by \(\eta\) and by finite recognizers of the languages
+\(J a J\). In the atom rule at index one require each permitted branch
+root label to lie in the indicated successor set, and require support
+of that branch after supplying a root grade, as in the original
+Straubing--Th\'erien rule. For \(i\ge2\) the singleton rule still
+applies because \(B_1\) contains \(\{\varepsilon\}\) by the one-letter
+occurrence tests. In bottom insertion, agreement means equality of
+\(\eta\)-values. These are finite checks. Atoms are sound by the
+displayed equalities and deletion of the parent in the descent of
+Section~\ref{sec:3.1}. Bottom insertion uses \eqref{eq:1}, whose proof
+uses only agreement on the basis at this step.
+
+For completeness the comparison, cutting and product laws of
+Section~\ref{sec:1.1} hold by quotient closure and the Boolean operations.
+Sections~\ref{sec:4}--\ref{sec:8} use only these laws, compactness and
+finite labels. In Section~\ref{sec:9.3} each branch above an atom has
+its root in the displayed successor set and obtains support by
+\eqref{eq:13}. At bottom insertion \(p\le_1 v\) ensures
+\(\eta(p)=\eta(v)\). Higher joins are unchanged. Thus the positive
+search remains complete. Enumerating separating tests from the given
+finite basis supplies the other search. No bound on the size of the
+basis is fixed in advance.
+
+\par\smallskip\noindent\textbf{Positive levels.}
+The same lists also recover the finite-basis half-level covering result
+of~\cite{Li}. For \(P_n\), \(n\ge1\), failure is equivalent to
+\[
+   \exists x\in K\quad\forall i\in\{1,\ldots,d\}\quad
+   \exists y_i\in L_i\quad x\le_n y_i .
+\]
+Such a tuple defeats every finite cover. Otherwise for each \(x\in K\)
+there is an \(L_i\) with no successor of \(x\). Compactness of \(L_i\)
+gives a finite intersection of positive tests containing \(x\) and
+missing \(L_i\), and compactness of \(K\) gives a finite cover.
+Replace the path query by a single request with root label in the
+region for \(K\) and one leaf of index \(n\) in the region for each
+\(L_i\), allowing any root grades. Soundness gives the tuple.
+Conversely each \(y_i\) supplies its own one-vertex template in
+\(\Pi_n(x)\). Attaching full profiles at \(x\) down to index one
+gives a row serving all leaves together. Enumerating finite covers
+settles the opposite case. This use of a star illustrates exactly
+where the Boolean problem needs paths of unbounded length.
+
+\subsection{One finite set of tests for all top-level trees}\label{sec:alltrees}
+
+Fix \(n\ge1\), the finite basis and the recognizing morphism of
+Section~\ref{sec:finitebases}. A finite tree has a nonempty set of
+labels at each vertex. Ask for an increasing assignment of classes
+in \(W/{\sim_n}\), with each indicated label represented in the
+assigned class. Different labels at a vertex can use different words.
+We can compute a single finite family of \(P_n\)-tests which gives
+the correct answer for \emph{every} such tree, regardless of its size.
+The finite question uses truth vectors on the family, ordered
+by inclusion, in place of classes. Only vectors realized by words
+are used. There is no prescribed class at the root.
+
+First, a realizable tree \(T\) has a finite certificate. Ask for a
+list passing the rules without the path query, with one row whose
+\(L_n\) contains every branch mapping weakly into \(T\) with the
+label at each vertex in the marking at its image. All edges have
+index \(n\). This is a regular inclusion test by
+Section~\ref{sec:5.2}. Indeed, if \(T\) is realizable, take
+\(K_n\ge |T|\) and \(G_n\ge |D_n|\) in Section~\ref{sec:9.2}.
+At a representative of the root class, \(\Pi_n\) contains \(T\).
+As in Section~\ref{sec:9.4}
+the full row there passes this test.
+
+Conversely, replace each vertex of \(T\) by a chain cycling through
+its marking, attaching the child chains at its end. Every positive
+number of cycles gives a permitted branch. Attach it to the row root
+and apply Proposition~\ref{res:3.1}. For any \(r\) positive tests,
+\(r+1\) cycles at each vertex give a complete cycle there on which
+all tests are constant, since each test changes at most once along
+the chain. The retained occurrences are still comparable from parent
+to child. Exhaust \(P_n\) and take joint limits of one retained
+occurrence per label per vertex. The closed comparisons persist and
+all labels at a vertex now occur in one class.
+
+Enumerate \(P_n\) and use its first \(r\) tests. The occurring vectors
+and their full sets of possible labels are computable by regular
+language operations. The trees accepted by this finite order form a
+downset generated by a finite forest. Unfold the order into all
+nonempty strict chains, marking each chain by the labels of its last
+vector. An increasing assignment maps into this forest by remembering
+the strict increases on each path. Conversely the last vectors give
+an assignment. Thus it suffices to certify every component of the
+forest by the preceding procedure.
+
+At round \(s\), advance each search for \(r\le s\) by one step.
+The genuinely realizable
+trees are a downset for weak maps, so their complement has a finite
+basis by Section~\ref{sec:7.1}. Each forbidden tree fails at some
+finite prefix. Otherwise, choose words for its finitely many indicated
+labels at successively longer prefixes and take joint limits. The
+clopen tests give a realization, a contradiction. A common prefix
+therefore excludes the whole forbidden basis. At that prefix every
+component is realizable and the search succeeds. At any successful
+prefix, the assignments into the forest prove sufficiency and
+restriction of genuine comparisons proves necessity. The argument
+gives neither a prescribed root class nor an a priori estimate for
+the prefix.
+
+\par\smallskip\noindent\textbf{Chains of all lengths.}
+For the Straubing--Th\'erien basis, \(P_n=\Sigma_n(<)\)
+\cite[Theorem~13]{PZ19}. On paths with singleton markings this gives
+an automaton for the entire chain language of a finite morphism
+\(\alpha\). Place and Zeitoun observe after Fact~5.2 of~\cite{PZChains}
+that Higman's lemma gives regularity without producing such an
+automaton. To compare definitions, a chain in their sense has finite
+word witnesses at each quantifier rank. Take joint limits to preserve
+every positive test. Conversely, at each rank only finitely many
+tests occur up to equivalence, by induction on rank over a finite
+signature with a bounded supply of variables. Match their values and
+the labels of the profinite witnesses by finite words using density.
+Refine \(\alpha\) as above and project the possible labels of each
+vector back to \(\alpha\). Starting at a fresh state, on each letter
+of the chain guess an occurring vector allowing that label, requiring
+it to contain the previous vector whenever there is one. All states
+accept, including the initial state for the empty chain. The finite
+family just computed proves correctness simultaneously at all lengths.
+
 \section{Executable algorithm and bounds}\label{sec:10}
 
-The reference implementation in \texttt{verify.py} uses the Python standard library. It
-implements both searches without a preset cutoff on list size or test precision. The small
+The reference implementation in \texttt{verify.py} uses the Python standard library.
+It implements the main theorem for the two classical bases and integer
+levels. Both searches run without a preset cutoff on list size or test precision. The small
 constructors propose certificates to the same checker used for the exhaustive search. The
 arguments below concern unbounded time and storage.
 
@@ -1876,6 +2150,7 @@ local representative. Its word row therefore discharges the ST atom
 test, with the entire permission still available. The constructor also closes the resulting subsets and
 singletons under products. This terminates because there are at most
 \(2^m\) subsets. Every proposed list must pass the ordinary checker.
+If an automatic proposal fails, the algorithm continues the search.
 Completeness uses only exhaustive enumeration.
 
 For negative evidence enumerate
@@ -1883,8 +2158,9 @@ pairs \((d,r)\) with \(1\le d\le n\) and \(r\ge1\) by increasing \(d+r\). A step
 reachable pair or advances to the next finite search. The negative search gets a finite head
 start. After each rejected certificate the algorithm resumes this same search for one step.
 A check of a candidate always finishes, and each fixed pair \((d,r)\) takes finitely many
-steps. Thus neither search can be starved. A successful proposal is already checked
-evidence. An invalid proposal is a failed check and gives no decision.
+steps. Thus neither search can be starved. At a positive level, a caller supplying a list
+via \texttt{proposal} requests a direct check. A rejected proposal
+raises an exception and gives no decision.
 
 The examples in Appendix~\ref{sec:D} give an \((n+3)\)-state language in \(P_{n+1}\) outside
 \(B_n\) for each \(n\ge1\), simultaneously for both bases. The function \texttt{instance}
@@ -1906,8 +2182,12 @@ suffices immediately.
 
 Every round is finite by the displayed bounds, and Section~\ref{sec:9} proves that this
 particular procedure halts. It gives a computable function of the three integers, with no
-size-dependent advice. The displayed counts, the bound on \(m\), and a factor of at most
-\(2^m\) for all subsets give a recursive time bound for this batch procedure as well. The
+size-dependent advice. For each size \(k\le m\), at most
+\(k^{k^2} k^{a+1} 2^{ak}\) choices of table, unit, generators and
+letter sets precede the generation and consistency checks. For each
+surviving image there are two bases and \(2^k-1\) targets. Together
+with the finite checks above and the computable stopping round this
+gives a recursive time bound for the batch procedure as well. The
 implementation can instead stop per query as soon as the first evidence is found.
 
 The function \texttt{witness\_bound} computes a sufficient round by running the per-query
@@ -2225,7 +2505,32 @@ starting at \(r=n\) with empty product 1.
 \]
 Indeed \(|Z|\le z_r\), a vertex has at most \(2^{2^{z_r}}\) possible families and at size
 \(\ell\) one may use parent arrays with \((\ell-1)!\) choices. Taking all subsets of tests
-bounds the number of downsets. This proves the proposition. \qed
+bounds the number of downsets. In this count one may replace
+\((\ell-1)!\) by the smaller of that number and the Catalan number
+\(\binom{2\ell-2}{\ell-1}/\ell\). Indeed, ordering the children costs
+nothing for a weak map, and the depth-first edge traversal encodes a
+plane rooted tree by a balanced parenthesis word of length \(2\ell-2\).
+For the exact size of this construction, identify mutually dominating
+tests and count antichains of the resulting finite poset, including
+the empty antichain. These are exactly the sets of maximal elements of
+the downsets in the range. This proves the proposition. \qed
+
+\par\smallskip\noindent\textbf{The quotient for the specified goals.}
+The construction also makes the context quotient of
+Section~\ref{sec:7.2} effective from presentations. In the finite
+range of \(\phi_j\), order elements by implication in every two-sided
+context for each predicate \(z\ge\phi_j(d)\), with \(d\) a goal.
+Identify mutually implying elements. Since \(\phi_j\) is onto and
+\eqref{eq:A4} gives equivalence by monotonicity, the pulled-back
+preorder is exactly implication in all contexts for the original
+predicates \(s\supseteq d\). The new map still satisfies
+\eqref{eq:A4} by the identity context. Its upper conditions pull back
+to upper sets of the old finite range, so closedness is preserved.
+This gives the smallest possible range for these goals. Indeed,
+any other monotone homomorphism satisfying \eqref{eq:A4} preserves
+and reflects the goal predicates. An inequality between two images
+then implies every required contextual implication, so the other
+image maps onto this quotient by a monotone homomorphism.
 
 \subsection{Application to a fixed word}\label{sec:A.5}
 
@@ -2334,6 +2639,31 @@ downward closure. There are at most \(2^{b(c)}\) states and for \(s\) states at 
 states. This counts all vertices before the extra root and proves \eqref{eq:B1}.
 \end{proof}
 
+One can reduce the unfolding. Let \(k\) count only
+the listed subtrees occurring in at least one state. In particular,
+none of the forbidden trees themselves is counted. The states are
+subsets of a \(k\)-element set. Start at inclusion-maximal occurring
+sets and follow only cover relations of the occurring sets, in the
+direction of decreasing inclusion. This forest accepts the same
+trees. Extend the initial image to a path from a maximal state and
+fill in each strict decrease by a saturated path, skipping the added
+vertices in the weak map. The union-of-alternatives argument applies
+unchanged.
+
+For a fixed final set missing \(r\) elements, every path to it is a
+maximal chain among occurring supersets of that set. Extend it to a
+maximal chain in the full Boolean interval. Distinct paths cannot
+extend to the same chain, since intersecting that chain with the
+occurring sets recovers the path. There are \(r!\) maximal chains in
+the interval. Counting vertices by their final sets gives
+\[
+     |T_c|\le 1+\sum_{r=0}^k\binom{k}{r}r!
+             =1+k!\sum_{s=0}^k\frac1{s!}.
+\]
+The extra vertex is the prescribed root. This includes \(k=0\).
+Thus one may use the smaller of this bound and \eqref{eq:B1} at each
+center in \eqref{eq:B2}.
+
 \subsection{Neighborhoods chosen before the lower grids}\label{sec:B.2}
 
 For each \(c\in X\) choose an open neighborhood \(O_c\) satisfying the following three
@@ -2420,6 +2750,13 @@ counterexample \emph{in both word hierarchies} to the stronger requirement that 
 supporting row be at the old class. It uses one fixed alphabet and one fixed aperiodic recognizing
 morphism for each index, even as the required width grows. It also explains the distinction
 between a problem at a prescribed root and the existence question needed for pointlikeness.
+
+The fixed-slice argument has a precursor in~\cite[Proposition~6.2]{Li}.
+There the parity of marked blocks shows that a finite-depth
+approximation to a common class above a given word need not stabilize
+uniformly in the word. Here a first-hit test gives an aperiodic
+recognizer. We start at an idempotent and exhibit a particular
+insertion whose retained branch costs exactly one extra vertex.
 
 \begin{theorem}\label{res:C.1}
 Fix \(j\ge2\) and put \(n=i=j+1\). There is a DFA with \(2j+2\) states over \(j+4\) letters
@@ -2819,7 +3156,8 @@ These are sizes of particular certificates. No minimality is claimed.
 \clearpage
 \section*{Formalization}
 \pdfbookmark[1]{Formalization}{formal}
-The Lean~4 companion proves the main theorem for complete deterministic
+The \href{https://doi.org/10.5281/zenodo.25767332}{archived Lean~4 companion}
+proves the main theorem for complete deterministic
 finite automata. The theorems \texttt{cover\_correct},
 \texttt{separate\_correct} and \texttt{member\_correct} establish correctness
 of the three decision procedures for both bases and every integer level,
@@ -2827,11 +3165,15 @@ including level zero. The searches are proved to terminate, with no
 running-time bound. The companion also proves all fourteen numbered
 results from Proposition~\ref{res:3.1} through Theorem~\ref{res:C.1}.
 In the latter, the obstruction holds for every choice of the new grades.
+The proof of Proposition~\ref{res:A.4} in the companion uses a common
+size cutoff and a different computable counting bound.
 
-The evaluations in \texttt{Examples.lean} use one-state automata over the
-empty alphabet. The Python verifier checks finite instances separately.
-The formal proofs do not cover the Python implementation, expository
-remarks or the unnumbered examples in Appendix~\ref{sec:D}.
+The evaluations in \texttt{Examples.lean} use one-state automata over
+the empty alphabet. They are separate from the proofs. The formal
+scope excludes the Python implementation and unnumbered arguments,
+including the padding reduction, the refinements of the stage and
+width bounds, Sections~\ref{sec:finitebases} and~\ref{sec:alltrees}, the particular estimate
+\eqref{eq:A6} and the examples in Appendix~\ref{sec:D}.
 
 \section*{Author contributions and use of AI}
 \pdfbookmark[1]{Author contributions and use of AI}{contributions}
@@ -2840,6 +3182,11 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 \begin{thebibliography}{99}
 \pdfbookmark[1]{References}{refs}
 \setlength{\itemsep}{4pt}
+
+\bibitem{BCPS}
+C.~Barloy, M.~Cadilhac, C.~Paperman and H.~Straubing.
+The alternation hierarchy of first-order logic on words is decidable.
+Withdrawn preprint, January 31, 2025. \arx{2501.14899v2}.
 
 \bibitem{CB}
 R.~S. Cohen and J.~A. Brzozowski.
@@ -2854,32 +3201,43 @@ A semigroup characterization of dot-depth one languages.
 321--330. \doi{10.1051/ita/1983170403211}.
 
 \bibitem{Li}
-Wentao Li and ChatGPT (OpenAI).
 \href{https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/regular-languages/dot-depth/paper.tex}{Separation at every half level of concatenation hierarchies with finite or group bases}.
 Research manuscript, December 25, 2026.
-Archived December 29, 2026, in the \href{https://github.com/VictorLiwentao/math}{research repository}.
+Archived December 29, 2026, in \href{https://github.com/VictorLiwentao/math}{W.~Li's research repository}.
 
 \bibitem{LiNote}
-Wentao Li and ChatGPT (OpenAI).
 \href{https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/regular-languages/dot-depth/dotdepth.md}{A reduction of the Boolean step to two incomparable idempotents}.
-Research note, December 2026.
+Research note in W.~Li's repository, December 2026.
 
 \bibitem{PW}
 Q.~Peng and P.~Wu.
 Uniform Decidability of Level-Three Covering and Dot-Depth Four Membership.
-Zenodo, December 29, 2026. \doi{10.5281/zenodo.25759867}.
+Zenodo, December 29, 2026. \doi{10.5281/zenodo.25750476}.
 
 \bibitem{Pin}
 J.-\'E.~Pin.
 \href{https://www.irif.fr/~jep/PDF/DotDepth.pdf}{The dot-depth hierarchy, 45 years later}.
 In \emph{The Role of Theory in Computer Science: Essays Dedicated to
 Janusz Brzozowski}, World Scientific, 2017, 177--201.
+\doi{10.1142/9789813148208_0008}.
 
 \bibitem{PZ19}
 T.~Place and M.~Zeitoun.
 Generic results for concatenation hierarchies.
 \emph{Theory of Computing Systems} \textbf{63}(4) (2019), 849--901.
 \doi{10.1007/s00224-018-9867-0}.
+
+\bibitem{PZChains}
+T.~Place and M.~Zeitoun.
+Going higher in first-order quantifier alternation hierarchies on words.
+\emph{Journal of the ACM} \textbf{66}(2) (2019), Article 12, 1--65.
+\doi{10.1145/3303991}.
+
+\bibitem{PZSucc}
+T.~Place and M.~Zeitoun.
+Adding successor: A transfer theorem for separation and covering.
+\emph{ACM Transactions on Computational Logic} \textbf{21}(2) (2020),
+Article 9. \doi{10.1145/3356339}. Full text \arx{1709.10052}.
 
 \bibitem{PZ2}
 T.~Place and M.~Zeitoun.
@@ -2922,7 +3280,7 @@ Classification of finite monoids: The language approach.
 Hao Wu and Liangran Zhao.
 Every Level of the Dot-Depth Hierarchy Is Decidable.
 \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/01266a86f00fb88eb4fa0327baec102c4b018d7c/paper/paper.tex}{Manuscript}
-and \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/01266a86f00fb88eb4fa0327baec102c4b018d7c/lean/Endpoint.lean}{Lean~4 membership theorem}, December 29, 2026.
+and \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/01266a86f00fb88eb4fa0327baec102c4b018d7c/lean/DotDepth.lean\#L38296-L38301}{uniform membership program in Lean~4}, December 29, 2026.
 
 \end{thebibliography}
 \end{document}
