@@ -12,6 +12,10 @@ At level zero, ST has one class and DD distinguishes the empty word from nonempt
 
 Section 9.5 extends the construction to any input finite quotient-closed Boolean basis. In Section 9.6, fix a finite labeling morphism and a positive upper index. One finite model then answers every finite rooted tree query with that labeling. Each edge asks for an outward comparison or an agreement at its own positive index, up to the bound. A single word must serve all edges at each vertex. The root label is specified and its class is free. For Straubing–Thérien this yields an automaton for chains of all lengths.
 
+### Changes in 1.2.1
+
+Version `1.2.1` (preserving the original first-release date December 29, 2026) polishes the exposition and refines bibliographic citations while leaving every theorem statement, proof, and the archived Lean 4 project unchanged; the outer index of `DotDepthStraubingTherien-lean4-e2e.tar.gz` has been refreshed to match the current line numbers and manuscript digest.
+
 ### Changes in 1.2.0
 
 The single-index result of [1.1.0](https://doi.org/10.5281/zenodo.25776841) now covers mixed indices and agreement edges. The new algorithm computes the least common marker bound for the canonical families. For a unary labeling morphism with preperiod `s`, the bound is `s` over ST and `max(0, s-1)` over DD, independently of the period. Truncated length attains the worst case at each image size. Section 1.2 gives a sharp level-one padding threshold equal to the maximum marker count at that level. The same padding works at higher levels independently of their marker counts. The proof of the stage estimate now counts corrections directly. The JSON reader checks array fields even when they are empty.
