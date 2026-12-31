@@ -12,6 +12,10 @@ At level zero, ST has one class and DD distinguishes the empty word from nonempt
 
 Section 9.5 extends the construction to any input finite quotient-closed Boolean basis. In Section 9.6, fix a finite labeling morphism and a positive upper index. One finite model then answers every finite rooted tree query with that labeling. Each edge asks for an outward comparison or an agreement at its own positive index, up to the bound. A single word must serve all edges at each vertex. The root label is specified and its class is free. For Straubing–Thérien this yields an automaton for chains of all lengths.
 
+### Changes in 1.2.2
+
+Version `1.2.2` (preserving the original first-release date December 29, 2026) streamlines the core proof presentation (extracting the finite-saturation induction principle, unifying grade-threshold transfers, and clarifying the complexity strata) while leaving every formal theorem statement, `verify.py`, and the archived Lean 4 proof kernel unchanged; the outer index of `DotDepthStraubingTherien-lean4-e2e.tar.gz` has been refreshed to match the current line numbers and manuscript digest.
+
 ### Changes in 1.2.1
 
 Version `1.2.1` (preserving the original first-release date December 29, 2026) polishes the exposition and refines bibliographic citations while leaving every theorem statement, proof, and the archived Lean 4 project unchanged; the outer index of `DotDepthStraubingTherien-lean4-e2e.tar.gz` has been refreshed to match the current line numbers and manuscript digest.

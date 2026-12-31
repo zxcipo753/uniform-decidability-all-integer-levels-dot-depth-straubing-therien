@@ -913,6 +913,21 @@ then \(b\sim_j w\) for \(j<i-1\), so a moved branch realized above \(b\) can be 
 \(w\). All the powers in a single block therefore use one word \(w\), even for the moved
 branches.
 
+How much of an insertion can we realize with this one \(w\)?
+In a block at \(w\), each designated \(i\)-branch contributes two
+old flanks with a middle in \(Z\) between them. Every other branch
+contributes one old factor. Suppose each middle is realized at some
+\(v\le_{i-1}w\), possibly different for each branch. The two flanks
+are available above \(w^\omega\). Their vertexwise product with
+the middle between them serves above \(w^\omega v w^\omega\).
+By \eqref{eq:1},
+\[
+                    w^{\omega+1}\le_i w^\omega v w^\omega .
+\]
+Transitivity puts every designated branch above \(w^{\omega+1}\).
+The single old factors are already available there, so the whole
+block has this common root of label \(m\).
+
 \subsection{Insertion at the bottom}\label{sec:3.3}
 
 Let \(i=1\). Each new \(1\)-branch splits across \(L_1,Z,L_1\).
@@ -924,15 +939,10 @@ branches, Section~\ref{sec:3.2} gives a single old request. Duplication
 and the smaller old grade leave its measure no larger than the
 original one. The earlier row thus gives a realization with root \(w\).
 
-The new root will be \(w^{\omega+1}\). For each designated branch
-the base test gives \(v\le_0 w\), whence
-\[
-       w^{\omega+1}\le_1 w^\omega v w^\omega.
-\]
-The two flanks are available above the two copies of \(w^\omega\).
-The product of the three branch realizations therefore serves above
-the new root by transitivity. All unchanged higher branches are already
-available there.
+The base test gives \(v\le_0 w\) for every middle root, since
+\(w\) has label \(m\). Thus Section~\ref{sec:3.2} realizes all
+the \(1\)-branches in a single block together with the unchanged
+higher branches, also when there are no \(1\)-branches.
 
 \subsection{Insertion at a positive predecessor}\label{sec:3.4}
 
@@ -974,18 +984,13 @@ the other local higher weights have changed weakly downward by item 1.
 Item 3 applies again. Hence \(W_1\) decreases strictly for the entire
 join, including all power demands.
 
-By minimality the join has a realization. Its words \(v,w\) at \(b,w\)
-satisfy \(v\le_{i-1}w\). With block root \(w^{\omega+1}\), the
-designated branch follows from
-\[
-                 w^{\omega+1}\le_i w^\omega v w^\omega
-\]
-by using its two powered flanks and its middle tree at \(v\). Every
-other factor, including each lower one, is available above the block
-root by Section~\ref{sec:3.2}. Since all blocks use the same original
-shape, their realizations multiply in order. The root has label
-\(m^t=m\) and each other label is the one prescribed by the splitting.
-This contradicts the choice of our counterexample.
+By minimality the join has a realization, with \(v\le_{i-1}w\)
+at the distinguished edge. Section~\ref{sec:3.2} now gives block
+\(k\) with root \(w^{\omega+1}\), including the designated branch
+and all lower factors. The common shape lets us multiply the block
+realizations in order. The root has label \(m^t=m\) and each other
+label is the one prescribed by the splitting. This contradicts the
+choice of our counterexample.
 
 If the query test holds, place any finite string over \(S\) on a single \(n\)-branch of the
 indicated row. The claim gives its increasing chain. Section~\ref{sec:1.2} proves
@@ -1578,6 +1583,80 @@ true relation at every word. The generating families likewise have the same imag
 decreases. In particular the truth of a finite description is independent of the fitting
 grid used to read it.
 
+We shall compare stages twice. Here the smaller monoid comes from
+restricting a grid. In Section~\ref{sec:7.3} we shall count corrections
+in one quotient and read templates in another. The same projection
+identity serves both purposes.
+
+\paragraph*{Finite-Saturation Induction Principle.}
+For finite ordered monoids \(B,D\), a compact \(F\subseteq W\times B\)
+and a multiplicative \(P:W\to D\) with closed upper conditions,
+let \(R_t(F,P)\) denote the stages of Section~\ref{sec:4} with
+decreases in both finite coordinates. Suppose we have monotone
+homomorphisms of ordered monoids
+\[
+       Q\xleftarrow{\ \theta\ }D\xrightarrow{\ \pi\ }D_j,
+       \qquad \theta(D)=Q,\qquad \pi P=\Pi_j .
+\]
+At a fixed word \(u\) we assume local compatibility of the finite
+quotient with the templates. For every \(j\)-template \(T\) and
+\(d\in D\) we require
+\[
+    T\in\Pi_j(u),\quad \theta(P(u))\le\theta(d)
+       \quad\Longrightarrow\quad T\in\pi(d).
+\]
+The measure for correction is \(\delta(I)\) on ideals of \(Q\).
+Each correction \(e<g=ege\) between idempotents gives
+\(QgQ\subsetneq QeQ\), so \(\delta(I^-)=\delta(I)-1\) whenever
+\(I^-\ne\varnothing\), as in Section~\ref{sec:4.2}. The induction
+therefore terminates within \(\delta(Q)\) correction stages.
+At \(u\) this bound suffices for semantic equivalence. For every
+\(a\) with \((u,a)\in\downarrow\langle F\rangle\),
+\[
+ (u,a,E)\in R_t(F,\Pi_j)\quad\Longleftrightarrow\quad E\subseteq\Pi_j(u)
+ \qquad(E\in D_j,\ t\ge\delta(Q)).
+\]
+In particular the choice \(E=\Pi_j(u)\) recovers all the templates
+at once. The stage bound concerns successive corrections only.
+Closed generation still takes place over \(W\).
+
+The reason is a projection identity valid even before saturation.
+For monotone homomorphisms \(\sigma:B\to B'\) and \(\eta:D\to D'\)
+of finite ordered monoids, with \(F'=(\mathrm{id},\sigma)F\), it reads
+\[
+ R_t(F',\eta P)=
+       \downarrow(\mathrm{id},\sigma,\eta)R_t(F,P).
+\]
+Here decreases leave the word fixed. The upper conditions on \(\eta P\)
+are closed since every upset of \(D\) is a finite union of principal
+upsets. At stage zero the full value \(P(x)\) projects to
+\((\eta P)(x)\) at every generator. Closed generation commutes with
+projection followed by decreases. Indeed, products commute by
+multiplicativity and closure by continuity and compactness.
+Monotonicity lets us postpone decreases until after projection.
+
+At the next stage an idempotent projects to an idempotent and
+\(\eta(eP(p)e)=\eta(e)(\eta P)(p)\eta(e)\). Conversely, by induction
+an idempotent \((p,b',e')\) on the left at stage \(t\) is dominated
+by the image of some \((p,b,e)\in R_t(F,P)\). A common idempotent
+power of \(b,e\) leaves \(p\) fixed and still dominates \(b',e'\)
+after projection, since the latter are idempotent. Thus \eqref{eq:5}
+applied to the powered triple covers the required enlargement.
+This proves the identity, also for the generating families up to
+decreases.
+
+By the sharpened form of \eqref{eq:6} in Section~\ref{sec:4.2},
+\((u,a,\theta(P(u)))\) occurs at stage \(\delta(Q)\) for \(\theta P\).
+The identity for \(\theta\), with \(\sigma=\mathrm{id}\), gives
+\((u,a,d)\) at the same stage for \(P\), after decreasing the first
+color to \(a\), with \(\theta(d)\ge\theta(P(u))\). Thus
+\(\Pi_j(u)\subseteq\pi(d)\) by local compatibility. Projection by \(\pi\),
+weakening and retention give the reverse implication. The forward
+one holds at every stage by Section~\ref{sec:4}. With both maps
+the identity, this recovers \eqref{eq:10} since
+\(\delta(D_j)\le |D_j|-1\).
+
+\par\smallskip\noindent\textbf{Application to restriction.}
 The proof proceeds down the levels and, within a level, up the stages.
 The assertion holds for the top label. For \(\Pi_j\), witnesses of a
 lifted template restrict to witnesses in the small grid. Conversely
@@ -1585,21 +1664,17 @@ a true small color has a true lift at the same representative, since
 any preimage dominates the lift by \eqref{eq:8} and truth is downward
 closed. Thus the same classes witness the lifted template.
 
-This observation and the assertion for the higher family give the
-stage-zero case, including decreases since higher families already
-allow them. Restriction is a continuous homomorphism on the fixed
-finite coordinates, so compactness makes it commute with closed
-generation. The projection of a downward-closed set is downward closed
-by \eqref{eq:8}.
-
-For the induction step an idempotent restricts to an idempotent.
-In the other direction an old small idempotent triple at \(p\) has
-an old large preimage there. Its idempotent power still has word \(p\)
-and restricts to the specified triple. By the restriction identity for \(\Pi_j\) proved above and the
-product-preserving property of restriction in Section~\ref{sec:5.3},
-the enlargement in \eqref{eq:5} commutes with restriction; this gives
-both directions for the new generators and hence for their closed
-generated family.
+On a common higher vector the two restriction maps of
+Section~\ref{sec:5.3} are monotone homomorphisms. The higher
+generating family restricts onto the smaller one by induction.
+The projection identity therefore applies with \(P\) the larger
+profile. It gives equality at every stage and for the generators,
+initially up to decreases. In fact the images are already downward
+closed. If a small color lies below the restriction of a large one,
+its lift lies below that large color by \eqref{eq:8} and restricts
+to the given small color.
+In particular an idempotent in a small stage lifts at the same
+word to an idempotent by the powering argument above.
 
 Two incomparable grids have their coordinatewise maximum as a common
 extension. None of these equalities requires sufficiency. This proves
@@ -1806,25 +1881,36 @@ of the retained cap at \(j\). In \eqref{eq:12} the grid \(g\) is
 fixed. The witness \(s\) may depend on \(g\), whereas \(Q\) and the
 stage budget do not.
 
-At the initial generators \(s=P^\infty(x)\) suffices. The condition
-\eqref{eq:12} is closed by compact projection and the closed upper
-conditions on \(\phi\). It is stable under multiplication and decreases
-in \(a,q\). For an idempotent auxiliary triple at \(p\), the idempotent
-power of a witness \(s\) in the inverse limit still satisfies
-\eqref{eq:12}, since the finite coordinates converge along factorial
-powers, the auxiliary triple is idempotent and the upper condition is
-closed. In detail,
-\(q=q^{k!}\le\phi(s^{k!})\) for every \(k\ge1\), and
-\((p,a,(\pi_gs)^{k!})\) stays in the same actual stage. At the limit this
-gives the required inequality even if \(\phi\) is discontinuous. Now \(s P^\infty(p)s\), using this
-powered \(s\), witnesses the auxiliary enlargement. Its finite projection is the actual
-enlargement of an idempotent triple. This proves \eqref{eq:12} by induction.
+The two observations of a downset can be made in a single finite
+ordered monoid. With the componentwise order, it is the image
+\[
+       D=\{(\phi(s),\pi_g s):s\in D^\infty\}\subseteq Q\times D_j .
+\]
+Its profile \(P(x)=(\phi(P^\infty(x)),\Pi_j^g(x))\) is multiplicative.
+An upper condition on the pair is the conjunction of the two closed
+upper conditions of Sections~\ref{sec:7.2} and~\ref{sec:6.1}.
+The first projection is onto \(Q\), and \eqref{eq:11} implies
+the local compatibility of the Finite-Saturation Induction Principle
+in Section~\ref{sec:6.3}.
 
-By the sharpened form of \eqref{eq:6} at \(t=\delta(Q)\), for \emph{every} true higher \(a\) at \(u\), the
-auxiliary triple with last coordinate \(\phi(P^\infty(u))\) is present. From \eqref{eq:11}
-and \eqref{eq:12}, the actual stage therefore contains \((u,a,\Pi_j^g(u))\) by weakening.
-This bound is independent of \(B,F\), the vector \(\alpha\), and all widths. This is where
-the ideal of \(D\) alone in Section~\ref{sec:4} is used.
+Indeed, the projection identity lifts \((x,a,q)\) at stage \(t\)
+to a triple with last coordinate \((\phi(s),\pi_g s)\) for some
+\(s\), with \(q\le\phi(s)\) and first color weakened to \(a\).
+Projection onto the second factor gives \eqref{eq:12}. At a paired
+idempotent over \(p\) the two enlargements are the images of
+\(sP^\infty(p)s\). Only the finite pair needs to be powered in
+the proof. For an idempotent auxiliary triple, \(s^\omega\) itself
+also witnesses \eqref{eq:12}.
+The inequalities \(q=q^{k!}\le\phi(s^{k!})\) pass to the limit by
+closedness of the upper condition on \(\phi\), and the finite
+projections of the powers stay in the same stage. No continuity of
+\(\phi\) is needed.
+
+The principle now gives \((u,a,\Pi_j^g(u))\) at stage \(\delta(Q)\)
+for every true higher \(a\) at \(u\). The descent takes place in
+\(Q\) alone, even though the joint image \(D\) may grow with the
+widths. The bound is independent of \(B,F\) and the vector
+\(\alpha\).
 
 In a general sufficient grid with \(G_j<\delta(Q)\), \eqref{eq:10}
 already gives the claim. Otherwise pruning the root's higher color
@@ -1978,48 +2064,42 @@ their representatives have reached the same class.
 
 \subsection{Proof of Lemma 8.2}\label{sec:8.3}
 
-We argue by downward induction on \(j\), using branch transfer from
-the assertion at \(j+1\). To reset the root grade under the second
-clause of \(\preceq_j\), we must decrease the vector \eqref{eq:2}
-lexicographically. We therefore look first for the highest index at
-which the maximum is excessive. The thresholds for this comparison
-can all be chosen before the request or grid is known.
+We argue by downward induction on \(j\). The case \(r=j-1\) is
+settled, so suppose \(r\ge j\). We shall arrange that \emph{one}
+vector of higher bounds works after transfer, whichever index
+permits the root grade to be reset.
 
-We begin with \(k=r\) and the given bounds above \(k\), the case
-\(r=j-1\) having been settled. Whenever \(k>j\), Lemma~\ref{res:8.2}
-at \(j+1\) with cutoff \(k\) applies to the local higher request at
-the root, and branch transfer with the same cutoff applies to all
-\(j\)-child branches. Indeed, a true \(C_j\)-color has true higher
-projection and its \(j\)-coordinate is contained in \(\Pi_j(v)\).
-On the intersection of the two neighborhoods a
-common bound \(b\) controls \emph{all} output grades.
+Let \(b_k\) be the given bounds for \(k>r\). We proceed from \(r\)
+down to \(j\). At cutoff \(k\) the bounds above \(k\) have already
+been fixed. They give two transfers to \(u\), one for the local higher request
+at the root by induction at \(j+1\), the other for all \(j\)-child
+branches by Section~\ref{sec:8.2}. Indeed, a true color at \(v\)
+projects to a true higher color and its \(j\)-coordinate is contained
+in \(\Pi_j(v)\). For \(k>j\) we take \(b_k\) large enough to bound
+all output grades of both transfers and all bounds already specified.
+At \(k=j\) all higher grades are preserved. We put
+\[
+        \beta=(b_n,\ldots,b_{j+1}),\qquad b_j=H(u,j,\beta)
+\]
+as in Lemma~\ref{res:7.1}. The neighborhood \(V\) is the intersection
+of the finitely many transfer neighborhoods and the neighborhood of
+bounded-grade persistence for \((\beta,b_j)\).
 
-If the maximum input grade at index \(k\) anywhere in the request
-exceeds \(b\), these transfers strictly lower that maximum and preserve
-every grade above \(k\). Each local higher request changes by
-\(\preceq_{j+1}\), and the vector of maxima strictly decreases. At \(u\) the
-new local higher request at the root has support and all new
-\(j\)-branches are permitted by \(\Pi_j(u)\). With higher grades
-bounded by \(b\), Lemma~\ref{res:7.1} combines them at one root with
-a bounded grade. The strict decrease just proved allows this choice
-by the second clause of \(\preceq_j\).
+If every grade respects its bound, persistence leaves the request
+unchanged. Otherwise let \(k\) be the largest index at which some
+occurrence exceeds \(b_k\). Only the two transfers at cutoff \(k\)
+are needed. They preserve every grade above \(k\), and for
+\(j<\ell\le k\) each new grade is at most \(b_k\le b_\ell\).
+Thus \(\beta\) works in every case. At \(u\) the higher request
+has support and the branches are permitted by \(\Pi_j(u)\), so
+Lemma~\ref{res:7.1} combines them at grade \(\min(G_j,b_j)\).
 
-If the maximum is at most \(b\), no transfer is made at this step.
-We now have the additional bound \(b\) at \(k\) and can continue at
-\(k-1\). All subsequent transfers must preserve the grades at the
-index just passed. This is the only case requiring another step.
-
-If we reach \(k=j\), all higher grades have bounds, say \(\beta\).
-The root and branch transfers with cutoff \(j\) preserve these grades.
-Let \(H=H(u,j,\beta)\) be given by Lemma~\ref{res:7.1}. For \(h_j>H\)
-the input grade fits the grid, so \(H<G_j\) and we can combine the
-transferred data at grade \(H\) by the first clause of \(\preceq_j\).
-For \(h_j\le H\) bounded-grade persistence gives support at \(u\)
-without changing the request.
-
-There are only finitely many alternatives. The intersection of their
-neighborhoods and the maximum of their output bounds work for all
-requests and grids, completing the induction. \qed
+Every local change satisfies \(\preceq_{j+1}\). If \(k>j\), the
+maximum at \(k\) has strictly decreased. Thus \eqref{eq:2} decreases
+lexicographically and the second clause of \(\preceq_j\) permits
+the reset. If \(k=j\), then \(b_j<h_j\le G_j\) and the first
+clause of \(\preceq_j\) applies. Hence \(B=\max_{j\le\ell\le n}b_\ell\)
+works throughout, independently of the grid. \qed
 
 The extra vector \eqref{eq:2} allows the joint root grade to be reset even when a large
 inner grade occurs only off the path determining the first coordinate of \eqref{eq:4}.
@@ -2098,26 +2178,20 @@ after fixing the upper data the order is
 \]
 If no such threshold existed, we would have failing pairs \(D_t,R_t\)
 with \(K_{i-1}\to\infty\), each \(R_t\) supported by its old row.
-Let \(p_t,v_t\) be as in Section~\ref{sec:9.1}. The data at indices
-\(i,\ldots,n\) range over fixed finite sets. Along a subsequence we
-may therefore assume that \(a_i,c\), the witnessing template of \(D_t\)
-and the image of its root are fixed. The expansions need not have
-bounded size.
-
-For each color at each template vertex one representative suffices,
-with \(v_t\) for the distinguished occurrence. There are only finitely many representative positions to track, so
-along a further subsequence all these representatives and \(p_t,v_t\)
-converge jointly. Write \(p,v\) for
-the last two limits. By closedness \(a_i\) is true at \(p\), \(c\)
-is true at \(v\), and
+For \(p_t,v_t\) as in Section~\ref{sec:9.1}, the old color and
+the color \eqref{eq:13} at \(v_t\) both belong to the fixed finite
+set \(C_i\). Along a subsequence they are constant, say \(a_i\)
+and \(a_i'=(c,E',G_i)\), and \(p_t,v_t\) converge jointly to
+\(p,v\). Closedness gives
 \[
-                            v\sim_{i-1}p .
+    a_i\text{ true at }p,\qquad a_i'\text{ true at }v,\qquad
+    p\le_i v,\quad\text{hence }v\sim_{i-1}p .
 \]
-The limiting representatives still witness the class assignment and
-all its comparisons. In particular the fixed subtree for the
-\(i\)-children is satisfied above \(v\). Thus \eqref{eq:13} at \(v\)
-serves the higher data of the new root for \emph{every} \(D_t\) on
-this subsequence, however large the expansion.
+This one color \(a_i'\) supports \emph{every} \(D_t\) on the
+subsequence with root grade \(G_i\). Since it is true at \(v\),
+\(E'=\Pi_i(v_t)\subseteq\Pi_i(v)\). Thus all the witnessing subtrees
+for the \(i\)-children remain available in \eqref{eq:13} at \(v\),
+however large the expansions.
 
 It remains to accommodate the retained \((i-1)\)-branches. Since
 \(C_i\) is fixed and finite, the neighborhoods in Section~\ref{sec:8.1}
@@ -2871,8 +2945,22 @@ largest negative marker bound was 2. Increasing \(m\) to 6 gives 52 morphisms, 5
 instances, 676 positive lists and 5,268 negative results. The largest costs were 167 and 2
 respectively. These numbers describe the exhibited evidence, without a minimality claim.
 
-This is an exhaustive bound. The proof gives no elementary or primitive-recursive estimate
-for the stopping round, and no lower bound excluding one. In particular the height estimate
+\par\smallskip\noindent\textbf{Dependence on the level.}
+For fixed \(n\), a \emph{prescribed} round \(b\) has elementary
+cost in \(a,m,b\). Indeed, for \(r\le b\) the exponent defining
+\(q_{d+1}(r)\) is at most \((b+1)(a+1)^b q_d(r)^{b+1}\), and
+there are at most \(n\) iterations. The table and list counts above
+are elementary as well. The finite closures can be computed by
+scanning pairs of summaries or deleting simulation pairs, with
+each strict change adding or removing at least one entry.
+
+With \(n\) part of the input, the same search computes the stopping
+round uniformly in \(n,a,m\). A uniform elementary time bound would
+require a tower of exponentials in the input length of height
+independent of \(n\). The estimate for signatures grows in height
+with \(n\), and even at fixed \(n\) the argument gives no elementary
+or primitive-recursive estimate for the stopping round. It gives
+no lower bound excluding one. In particular the height estimate
 in Section~\ref{sec:4.3} and the stage bound in Lemma~\ref{res:4.1} do not by themselves
 bound the widths in Lemma~\ref{res:9.1}.
 
@@ -3227,17 +3315,15 @@ image maps onto this quotient by a monotone homomorphism.
 By Lemma~\ref{res:A.1} the single goal \(P^\infty(u)\) at fixed \(u,j,\beta\) has a finite
 presentation. Proposition~\ref{res:A.4} therefore supplies all that
 Section~\ref{sec:7.3} needs, namely a multiplicative monotone quotient,
-\eqref{eq:A4} and the two closed upper conditions. Indeed, in an
-auxiliary stage at \(Q_j\) we seek for each last value \(q\) a lift
-\(s\in\widehat D_j\) with \(q\le\phi_j(s)\) and the required finite
-restriction in the actual stage. This property is closed by compact
-projection and preserved by products and decreases. At an
-idempotent triple one can first take factorial powers of \(s\) and a limit, preserving the
-upper condition, then use \(sP^\infty(p)s\) with the powered \(s\). Thus \eqref{eq:12} holds
-at every stage. At \(\delta(Q_j)\) Section~\ref{sec:4.2} gives the goal value in the quotient
-for every true higher color at \(u\). Reflection gives the full profile after finite
-restriction. Pruning handles higher caps other than \(\beta\), and
-\eqref{eq:10} handles a smaller sufficient cap at the index itself.
+\eqref{eq:A4} and the two closed upper conditions. In the joint
+image of Section~\ref{sec:7.3} the two projections are now
+\(\phi_j\) and \(\pi_g\) on the same \(s\in\widehat D_j\).
+Condition \eqref{eq:A4} for the single goal is the local compatibility
+in Section~\ref{sec:6.3}. Thus \eqref{eq:12} holds at every stage
+and \(\delta(Q_j)\) suffices for the full profile at \(u\) with
+every true higher color. The same pruning handles higher caps
+different from \(\beta\), and \eqref{eq:10} handles a smaller
+sufficient cap at \(j\).
 
 Consequently \(\delta(Q_j)\le |Q_j|-1\le b_j-1\) in \eqref{eq:A6},
 and \(b_j-1\) is an admissible value of \(H(u,j,\beta)\) in
@@ -3291,29 +3377,20 @@ The sizes in \eqref{eq:B1} count vertices. The downset uses unrestricted finite 
 \end{lemma}
 
 \begin{proof}
-The forbidden basis first gives a finite set of states. At each vertex
-of a tree in \(\Theta(c)\) the state consists of those among the
-\(b(c)\) listed subtrees that admit a weak map into the subtree rooted
-there. The occurring states are ordered by reverse inclusion. Each
-state allows all markings seen at its occurrences and all smaller
-nonempty markings, a finite nonempty family of alternatives.
+The state construction in item 3 of Section~\ref{sec:7.1} applies
+to \(\Theta(c)\) over the nonempty subsets of \(C_i\) ordered by
+domination of colors. Each state records which of the \(b(c)\)
+listed subtrees map into the subtree at an occurrence. The states
+are ordered by reverse inclusion. Each allows the markings seen
+there and all smaller nonempty markings. Thus the forest of strict
+chains of occurring states, with the alternatives of the last state
+at each vertex, accepts exactly \(\Theta(c)\). The key implication
+proved there is that if a listed subtree maps with root at \(s\),
+then it belongs to \(s\). This excludes every forbidden tree.
 
-Membership in \(\Theta(c)\) is equivalent to the existence of an
-increasing map to these states with an allowed marking at each image.
-One implication follows from the definition of the states. For the
-other, any listed tree mapped with root at state \(s\) belongs to
-\(s\). Indeed, some occurrence of \(s\) has a marking dominating the
-root marking. By induction each immediate child subtree belongs to
-its image state and hence to \(s\). They can all be attached
-independently below this occurrence, with equality of vertices allowed.
-Thus no forbidden tree maps, and composition excludes every tree
-outside \(\Theta(c)\).
-
-Unfolding the states into the forest of all strict chains, each with
-the alternatives of its last state, preserves the accepted trees.
-To obtain a single template we need one marking at each vertex.
-For an arbitrary downset the union of its alternatives could allow
-new trees. Here we can realize the alternatives together in one class.
+It remains to replace the alternatives at each vertex by their union.
+For a general downset this could admit new trees. Here we can realize
+all the alternatives together in one class.
 
 Indeed, in each tree of the forest a vertex can be expanded into a
 chain cycling through all its alternatives, with the child chains
