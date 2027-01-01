@@ -1,0 +1,26 @@
+{
+  "challenge_module": "CoveringChallenge",
+  "solution_module": "CoveringSolution",
+  "theorem_names": [
+    "Covering.Free.Machine.uniform_search",
+    "Covering.Free.Machine.zero_correct",
+    "Covering.Free.all_powers",
+    "Covering.Free.insertion_law",
+    "Covering.Free.Input.all_cover",
+    "Covering.Free.Input.all_chains",
+    "Covering.Free.finite_enlargement",
+    "Covering.Free.ordered_enlargement",
+    "Covering.Presentation.inclusion",
+    "Covering.Representatives.compact_representatives",
+    "Covering.Cyclic.safe_change",
+    "Covering.Rooted.finite_basis",
+    "Covering.Rooted.specified_root",
+    "Covering.Tree.finite_basis",
+    "Covering.Free.Alt.sharp_language"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

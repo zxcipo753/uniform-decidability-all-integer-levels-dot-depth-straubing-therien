@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: "Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing–Thérien Hierarchies"
+  description: "Selected profinite-tree-WQO results, all-level semidecision (Covering.Free.Machine.uniform_search), and level-zero decision (Covering.Free.Machine.zero_correct) for the Straubing-Therien and dot-depth hierarchies on finite words. uniform_search characterizes finite covering of a DFA language by level k via an existential bounded trial without a uniform stopping rule when target and forbidden languages are both universal; total decision procedures live in Covering/ / CoveringSolution.lean outside CoveringChallenge targets."
+  url: https://github.com/zxcipo753/uniform-decidability-all-integer-levels-dot-depth-straubing-therien
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  corresponding_author: Qian Peng
+  contact: qianpeng@student.unimelb.edu.au
+  license: MIT
+  license_note: "MIT covers this Lean 4 repository branch; Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) covers the companion Zenodo preprint."
+
+classification:
+  arxiv: [cs.FL, cs.LO, math.LO]
+  msc2020: ["68Q45", "68Q70", "03D05"]
+
+sources:
+  - type: paper
+    title: "Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing–Thérien Hierarchies"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25828925"
+    location: "Zenodo v1.2.2, issued 29 December 2026 (metadata deposit 31 December 2026)"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Concept DOI 10.5281/zenodo.25756216; version deposit doi:10.5281/zenodo.25828925 (issued 29 December 2026, v1.2.2 deposited 31 December 2026). Upstream manuscript main.tex at repository https://github.com/zxcipo753/uniform-decidability-all-integer-levels-dot-depth-straubing-therien commit 438c75651687979f1865a2394a0d07f6f0c76670. This Palomar branch packages standalone CoveringChallenge.lean alongside Covering/ and CoveringSolution.lean in this repository."
+  - type: paper
+    title: "Dot-depth of star-free events"
+    authors: [Rina S. Cohen, Janusz A. Brzozowski]
+    id: "doi:10.1016/S0022-0000(71)80003-X"
+    location: "Journal of Computer and System Sciences 5(1), 1971"
+    relationship: background
+    note: "Original definition of the dot-depth hierarchy."
+  - type: paper
+    title: "Finite semigroup varieties of the form V * D"
+    authors: [Howard Straubing]
+    id: "doi:10.1016/0022-4049(85)90062-3"
+    location: "Journal of Pure and Applied Algebra 36, 1985"
+    relationship: background
+    note: "Relationship between dot-depth and Straubing-Therien concatenation hierarchies."
+  - type: paper
+    title: "Generic results for concatenation hierarchies"
+    authors: [Thomas Place, Marc Zeitoun]
+    id: "doi:10.1007/s00224-018-9867-0"
+    location: "Theory of Computing Systems 63(4), 2019"
+    relationship: background
+    note: "Separation-to-membership transfer across levels and Straubing-Therien to dot-depth transfer at the same level (arXiv:1710.04313, §§6-7)."
+  - type: paper
+    title: "Separation for dot-depth two"
+    authors: [Thomas Place, Marc Zeitoun]
+    id: "doi:10.46298/LMCS-17(3:24)2021"
+    location: "Logical Methods in Computer Science 17(3), 2021"
+    relationship: background
+    note: "Decidability and separation for dot-depth two."
+  - type: software
+    title: "Uniform Decidability of All Integer Levels of the Dot-Depth and Straubing–Thérien Hierarchies (Lean 4 companion archive)"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25767332"
+    location: "Zenodo v1.0.4, 29 December 2026"
+    relationship: background
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Archived Lean 4 companion archive cited in main.tex proving cover_correct, separate_correct, and member_correct for complete deterministic finite automata alongside reusable profinite and tree-WQO modules."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: "Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting."
+
+review:
+  status: agent-reviewed
+  notes: "Compiled and checked on Linux Lean 4.35.0 via lake --wfail build, lake comparator comparator.json, and con-ron --verified, alongside an independent editorial pre-audit against the cited manuscript and formalization metadata contract prior to remote branch publication."
+
+scope:
+  included: "15 targets in CoveringChallenge.lean: Covering.Free.Machine.uniform_search (all-level existential semidecision for both hierarchies), Covering.Free.Machine.zero_correct (level-zero decision), profinite laws (Covering.Free.all_powers, Covering.Free.insertion_law), input-monoid criteria (Covering.Free.Input.all_cover, Covering.Free.Input.all_chains), Theorem 4.1 stage bounds (Covering.Free.finite_enlargement, Covering.Free.ordered_enlargement), Theorem A.2 presentation-language inclusion (Covering.Presentation.inclusion), Proposition 8.1 compact Hausdorff representatives (Covering.Representatives.compact_representatives), partial Theorem 8.2 safe -> change implication (Covering.Cyclic.safe_change), Theorem B.1 rooted finite-basis bounds (Covering.Rooted.finite_basis, Covering.Rooted.specified_root), coinitial tree basis (Covering.Tree.finite_basis), and partial Theorem C.1 DFA separation witnesses in P_{j+1} \\ B_j for j = n + 1 >= 2 (Covering.Free.Alt.sharp_language)."
+  conventions: "CoveringChallenge.lean (873 lines) imports Mathlib only and leaves the 15 target statements with `by sorry`, while verified proofs live in Covering/ and CoveringSolution.lean. Both bases use Straubing-Therien (st) and dot-depth (dd) parameterized by index n (with P_{j+1} \\ B_j at j = n + 1 >= 2 in sharp_language). Comparison.Pointlike and Covering.Free.Input.all_chains permit U = empty (where any word witnesses Pointlike and only the empty list is permitted, so both sides hold trivially, extending the prose nonempty-S hypothesis), while all_cover remains nontrivial because Option.none inhabits f none. Classical.choice is used explicitly in longest_exists (maximal chain), Input.extension (extended labeling), and Alt.extend_run (extended run), rather than selecting covers or Boolean decisions. Complete Boolean decision procedures (CyclicMain.lean), termination proofs (CyclicDecision.lean), and index searches (Decision.lean) reside in Covering/ and CoveringSolution.lean."
+  excluded: "Absent from Comparator targets (verified in Covering/ and CoveringSolution.lean or paper-only): total uniform decidability across all levels (no negative stopping rule is exported in uniform_search), Proposition 3.1 (Cyclic.realization, Cyclic.query_sound), Proposition 6.1, Theorem 7.1, safe_transfer in Theorem 8.2, Theorem 9.1, Theorem A.1, Theorem A.3, Theorem A.4, Theorem B.2, prescribed-class obstructions / exact width transitions / aperiodicity / universal alternation upper bounds in Theorem C.1, property (A6), Python implementation, padding, sharper stage/width estimates, arbitrary finite bases, mixed-index finite model, minimality/unary bounds, Appendix D, Free.Input.realization, Machine.third_correct (level 3 only), and Free.test_trace."
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+
+known_gaps:
+  - "CoveringChallenge.lean exports all-level existential semidecision (uniform_search) and level-zero decision (zero_correct), not a total halting decider at arbitrary levels; total decision procedures live in Covering/CyclicMain.lean and CoveringSolution.lean."
+  - "Theorem 8.2 omits safe_transfer (only safe -> change is exported), Theorem C.1 omits prescribed-class obstructions, exact width transitions, aperiodicity, and alternation upper bounds, and Propositions 3.1/6.1 and Theorems 7.1/9.1/A.1/A.3/A.4/B.2 stay in CoveringSolution / Covering."
+  - "Comparison.Pointlike and Input.all_chains permit U = empty (trivialized on both sides, extending the paper's nonempty hypothesis), whereas all_cover remains nontrivial via Option.none."
